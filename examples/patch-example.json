@@ -1,0 +1,63 @@
+{
+  "cgp_version": "1.0",
+  "id": "patch-0001",
+  "target": {
+    "id": "urn:uuid:7c1d0000-0000-4000-8000-0000000000a1",
+    "base_revision": 1
+  },
+  "actor": {
+    "kind": "clinician",
+    "id": "user-17"
+  },
+  "reason": "Client said her mother says 'you are strong' when she complains; confirm the belief, add the conflict.",
+  "created": "2026-10-20T10:12:00Z",
+  "ops": [
+    {
+      "op": "set_epistemic",
+      "id": "s_core",
+      "status": "confirmed",
+      "confidence": 0.7,
+      "rationale": "Client endorsed it when reflected back (turn 9)."
+    },
+    {
+      "op": "add_node",
+      "node": {
+        "id": "s_call",
+        "type": "event",
+        "label": "Call with mother",
+        "kind": "conflict",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "clinician"
+        }
+      }
+    },
+    {
+      "op": "add_edge",
+      "edge": {
+        "id": "e8",
+        "type": "involved_in",
+        "source": "s_mother",
+        "target": "s_call",
+        "role": "participant",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "clinician"
+        }
+      }
+    },
+    {
+      "op": "update_node",
+      "id": "s_extra",
+      "merge": {
+        "label": "Fear of public speaking (not supported)",
+        "epistemic": {
+          "confidence": 0.1
+        }
+      }
+    }
+  ],
+  "session_ref": "s1"
+}

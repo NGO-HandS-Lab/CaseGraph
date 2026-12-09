@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/profiles/cpt.schema.json",
+  "title": "CGF profile: cpt",
+  "description": "Cognitive Processing Therapy: index event, stuck points, themes, module progress, worksheets.",
+  "$comment": "Each $defs key addresses one place where extensions.cpt may appear: document, session, node_<type>, edge_<type>. Absent keys mean the profile defines nothing for that place (members are then rejected).",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "enum": [
+            "cpt",
+            "cpt-c",
+            "cpt-wa"
+          ]
+        },
+        "current_module": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      }
+    },
+    "node_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "index_event": {
+          "type": "boolean"
+        }
+      }
+    },
+    "node_belief": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stuck_point": {
+          "type": "boolean"
+        },
+        "stuck_point_type": {
+          "enum": [
+            "assimilation",
+            "overaccommodation",
+            "accommodation"
+          ]
+        },
+        "theme": {
+          "enum": [
+            "safety",
+            "trust",
+            "power_control",
+            "esteem",
+            "intimacy"
+          ]
+        },
+        "self_or_other": {
+          "enum": [
+            "self",
+            "other"
+          ]
+        }
+      }
+    },
+    "node_emotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nature": {
+          "enum": [
+            "natural",
+            "manufactured"
+          ]
+        }
+      }
+    },
+    "node_homework": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "worksheet": {
+          "enum": [
+            "impact_statement",
+            "abc_worksheet",
+            "challenging_questions",
+            "patterns_of_problematic_thinking",
+            "challenging_beliefs",
+            "trauma_account",
+            "other"
+          ]
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      }
+    }
+  }
+}

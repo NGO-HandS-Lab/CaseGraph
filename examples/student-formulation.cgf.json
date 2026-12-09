@@ -1,0 +1,191 @@
+{
+  "cgf_version": "1.0",
+  "id": "urn:uuid:7c1d0000-0000-4000-8000-0000000000a2",
+  "revision": 1,
+  "meta": {
+    "title": "Student formulation after session 1",
+    "language": "uk",
+    "role": "formulation",
+    "data_origin": "fictional",
+    "base": {
+      "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0002",
+      "revision": 3
+    }
+  },
+  "profiles": [
+    {
+      "id": "cbt",
+      "version": "1.0"
+    }
+  ],
+  "case": {
+    "clients": [
+      "marta"
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "marta",
+        "type": "person",
+        "label": "Марта",
+        "is_client": true,
+        "identity": {
+          "name": "Марта"
+        },
+        "aligns_with": {
+          "element": "marta"
+        }
+      },
+      {
+        "id": "s_req",
+        "type": "request",
+        "label": "Напруга",
+        "verbatim": "Я постійно на межі",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "clinician"
+        },
+        "aligns_with": {
+          "element": "req"
+        }
+      },
+      {
+        "id": "s_prom",
+        "type": "event",
+        "label": "Нова роль",
+        "kind": "trigger",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "clinician"
+        },
+        "aligns_with": {
+          "element": "ev_promotion"
+        }
+      },
+      {
+        "id": "s_auto",
+        "type": "belief",
+        "label": "Не потягну",
+        "kind": "automatic_thought",
+        "statement": "Я не потягну цю роль",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "clinician"
+        },
+        "aligns_with": {
+          "element": "bel_auto"
+        }
+      },
+      {
+        "id": "s_core",
+        "type": "belief",
+        "label": "Недостатньо добра (?)",
+        "kind": "core_belief",
+        "statement": "Я недостатньо добра",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician",
+          "confidence": 0.4
+        },
+        "aligns_with": {
+          "element": "bel_core"
+        }
+      },
+      {
+        "id": "s_mother",
+        "type": "person",
+        "label": "Мати",
+        "identity": {
+          "name": "Ірина"
+        },
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "clinician"
+        },
+        "aligns_with": {
+          "element": "mother"
+        }
+      },
+      {
+        "id": "s_extra",
+        "type": "belief",
+        "label": "Страх публічних виступів (?)",
+        "kind": "automatic_thought",
+        "statement": "Мене засміють",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician",
+          "confidence": 0.2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "owns",
+        "source": "marta",
+        "target": "s_req"
+      },
+      {
+        "id": "e2",
+        "type": "involved_in",
+        "source": "marta",
+        "target": "s_prom",
+        "role": "participant"
+      },
+      {
+        "id": "e3",
+        "type": "influences",
+        "source": "s_prom",
+        "target": "s_auto",
+        "mechanism": "triggers"
+      },
+      {
+        "id": "e4",
+        "type": "has",
+        "source": "marta",
+        "target": "s_auto"
+      },
+      {
+        "id": "e5",
+        "type": "has",
+        "source": "marta",
+        "target": "s_core",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician",
+          "confidence": 0.5
+        }
+      },
+      {
+        "id": "e6",
+        "type": "relationship",
+        "source": "s_mother",
+        "target": "marta",
+        "kind": "parent_of",
+        "quality": "general"
+      },
+      {
+        "id": "e7",
+        "type": "has",
+        "source": "marta",
+        "target": "s_extra"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "s1",
+      "number": 1,
+      "method": "cbt"
+    }
+  ]
+}

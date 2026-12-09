@@ -1,0 +1,282 @@
+{
+  "$schema": "https://handslab.org/casegraph/1.0-draft.7/casegraph.schema.json",
+  "cgf_version": "1.0",
+  "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0102",
+  "revision": 1,
+  "meta": {
+    "title": "Psychodynamic case (OPD-2): Anna, 38",
+    "language": "en",
+    "role": "case",
+    "data_origin": "fictional",
+    "status": "draft",
+    "purpose": [
+      "teaching"
+    ],
+    "summary": "Fictional case showing the opd2 profile, transference and countertransference.",
+    "security": {
+      "confidentiality": "normal"
+    }
+  },
+  "profiles": [
+    {
+      "id": "opd2",
+      "version": "1.0"
+    }
+  ],
+  "case": {
+    "clients": [
+      "anna"
+    ],
+    "setting": "individual",
+    "presenting_summary": "Anna, 38, seeks help after a third relationship ended; she feels exploited and empty.",
+    "treatment_context": {
+      "methods": [
+        "psychodynamic"
+      ],
+      "provider": "private_practice",
+      "status": "ongoing",
+      "frequency": "twice weekly"
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "anna",
+        "type": "person",
+        "label": "Anna",
+        "is_client": true,
+        "identity": {
+          "name": "Anna"
+        },
+        "demographics": {
+          "age": 38,
+          "gender": "female"
+        },
+        "extensions": {
+          "opd2": {
+            "structure": {
+              "overall": 2,
+              "dimensions": {
+                "self_regulation": 2.5,
+                "regulation_of_object_relationships": 2.5,
+                "self_perception": 2
+              },
+              "basis": "opd_interview"
+            }
+          }
+        }
+      },
+      {
+        "id": "req",
+        "type": "request",
+        "label": "Stop repeating the same relationship",
+        "verbatim": "I always end up giving everything and getting nothing back.",
+        "urgency": "normal"
+      },
+      {
+        "id": "emo_empty",
+        "type": "emotion",
+        "label": "Emptiness",
+        "emotion": "sadness",
+        "intensity": 0.6,
+        "description": "Describes it as emptiness."
+      },
+      {
+        "id": "f_conflict",
+        "type": "formulation",
+        "label": "Care vs. autarky conflict",
+        "framework": "psychodynamic",
+        "construct": "OPD-2 Axis III",
+        "statement": "A need-for-care vs. autarky conflict, processed in an active mode: Anna cares for others to avoid depending on them.",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        },
+        "extensions": {
+          "opd2": {
+            "axis": "III",
+            "conflicts": [
+              {
+                "conflict": "need_for_care_vs_autarky",
+                "mode": "active",
+                "significance": "very_significant"
+              },
+              {
+                "conflict": "self_worth",
+                "mode": "passive",
+                "significance": "significant"
+              }
+            ],
+            "focus": true
+          }
+        }
+      },
+      {
+        "id": "f_pattern",
+        "type": "formulation",
+        "label": "Dysfunctional relationship pattern",
+        "framework": "psychodynamic",
+        "construct": "OPD-2 Axis II",
+        "statement": "Anna offers care and expects to be dropped; others accept the care and withdraw.",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        },
+        "extensions": {
+          "opd2": {
+            "axis": "II",
+            "relationship_pattern": {
+              "client_experiences_others": "Others take and then leave.",
+              "client_experiences_self": "I must give to be kept.",
+              "others_experience_client": "Over-attentive, hard to refuse.",
+              "others_respond": "Accept, then distance themselves."
+            }
+          }
+        }
+      },
+      {
+        "id": "pr_transf",
+        "type": "process",
+        "label": "Caretaking transference",
+        "kind": "transference",
+        "valence": "mixed",
+        "observed_in": [
+          "s3"
+        ],
+        "description": "Anna asks whether the therapist is tired and offers to shorten sessions.",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "observation",
+          "asserted_by": "clinician"
+        },
+        "extensions": {
+          "opd2": {
+            "opd_axis_ii": true
+          }
+        }
+      },
+      {
+        "id": "pr_ctr",
+        "type": "process",
+        "label": "Countertransference: wish to reassure",
+        "kind": "countertransference",
+        "valence": "positive",
+        "observed_in": [
+          "s3"
+        ],
+        "description": "The clinician notices a pull to reassure and to accept Anna's care.",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "observation",
+          "asserted_by": "clinician"
+        },
+        "security": {
+          "confidentiality": "restricted"
+        }
+      },
+      {
+        "id": "risk_screen",
+        "type": "risk",
+        "label": "Risk screened",
+        "kind": "suicide",
+        "level": "none",
+        "status": "denied",
+        "risk_formulation": "Denies suicidal thoughts and intent; screened at the first meeting."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "owns",
+        "source": "anna",
+        "target": "req"
+      },
+      {
+        "id": "e2",
+        "type": "has",
+        "source": "anna",
+        "target": "emo_empty"
+      },
+      {
+        "id": "e3",
+        "type": "has",
+        "source": "anna",
+        "target": "pr_transf"
+      },
+      {
+        "id": "e4",
+        "type": "has",
+        "source": "anna",
+        "target": "pr_ctr"
+      },
+      {
+        "id": "e5",
+        "type": "concerns",
+        "source": "f_conflict",
+        "target": "emo_empty"
+      },
+      {
+        "id": "e6",
+        "type": "concerns",
+        "source": "f_pattern",
+        "target": "req"
+      },
+      {
+        "id": "e7",
+        "type": "evidence",
+        "source": "pr_transf",
+        "target": "f_pattern",
+        "stance": "supports"
+      },
+      {
+        "id": "e8",
+        "type": "evidence",
+        "source": "pr_ctr",
+        "target": "f_pattern",
+        "stance": "supports"
+      },
+      {
+        "id": "e9",
+        "type": "influences",
+        "source": "pr_transf",
+        "target": "pr_ctr",
+        "mechanism": "triggers",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "e_risk_screen",
+        "type": "has",
+        "source": "anna",
+        "target": "risk_screen"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "s3",
+      "number": 3,
+      "date": "2026-10-14",
+      "kind": "therapy",
+      "format": "individual",
+      "participants": [
+        "anna"
+      ],
+      "summary": "Caretaking toward the therapist became visible and was named."
+    }
+  ],
+  "extensions": {
+    "opd2": {
+      "axes_assessed": [
+        "II",
+        "III",
+        "IV"
+      ]
+    }
+  }
+}

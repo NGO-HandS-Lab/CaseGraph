@@ -1,0 +1,12 @@
+{
+  "$comment": "The same first key without an owner: signatures verify but are not bound to a signer.",
+  "keys": [
+    {
+      "crv": "Ed25519",
+      "x": "SNZv9MVH58Xj_cC5Rm57tfYz8skq1YIsC2jBLSyfU0Y",
+      "kty": "OKP",
+      "kid": "test-author-a",
+      "alg": "EdDSA"
+    }
+  ]
+}

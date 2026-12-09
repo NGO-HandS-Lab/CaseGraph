@@ -1,0 +1,53 @@
+{
+  "$schema": "https://handslab.org/casegraph/1.0-draft.7/casegraph.schema.json",
+  "cgf_version": "1.0",
+  "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0001",
+  "revision": 1,
+  "meta": {
+    "title": "Minimal case: Sam",
+    "language": "en",
+    "role": "case",
+    "data_origin": "fictional"
+  },
+  "case": {
+    "clients": [
+      "sam"
+    ],
+    "setting": "individual"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "sam",
+        "type": "person",
+        "label": "Sam",
+        "is_client": true,
+        "identity": {
+          "name": "Sam"
+        },
+        "demographics": {
+          "age": 30,
+          "gender": "unspecified"
+        }
+      },
+      {
+        "id": "req1",
+        "type": "request",
+        "label": "Sleep and worry",
+        "verbatim": "I can't switch my head off at night.",
+        "urgency": "normal"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "owns",
+        "source": "sam",
+        "target": "req1"
+      }
+    ]
+  },
+  "extensions": {
+    "nope": {}
+  }
+}

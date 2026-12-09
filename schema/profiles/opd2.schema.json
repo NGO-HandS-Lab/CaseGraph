@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/profiles/opd2.schema.json",
+  "title": "CGF profile: opd2",
+  "description": "Operationalized Psychodynamic Diagnosis (OPD-2): five axes — illness experience and prerequisites for treatment, interpersonal relations, conflicts, level of structural integration, ICD/DSM disorders.",
+  "$comment": "Each $defs key addresses one place where extensions.opd2 may appear: document, session, node_<type>, edge_<type>. Absent keys mean the profile defines nothing for that place (members are then rejected).",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "axes_assessed": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "I",
+              "II",
+              "III",
+              "IV",
+              "V"
+            ]
+          }
+        },
+        "manual_version": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "node_person": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overall": {
+              "enum": [
+                1,
+                1.5,
+                2,
+                2.5,
+                3,
+                3.5,
+                4
+              ],
+              "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+            },
+            "dimensions": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "self_perception": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                },
+                "object_perception": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                },
+                "self_regulation": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                },
+                "regulation_of_object_relationships": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                },
+                "internal_communication": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                },
+                "communication_with_external_world": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                },
+                "attachment_to_internal_objects": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                },
+                "attachment_to_external_objects": {
+                  "enum": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5,
+                    4
+                  ],
+                  "description": "OPD-2 level of structural integration: 1 good, 1.5 good-moderate, 2 moderate, 2.5 moderate-low, 3 low, 3.5 low-disintegrated, 4 disintegrated."
+                }
+              }
+            },
+            "basis": {
+              "enum": [
+                "opd_interview",
+                "clinical_judgement",
+                "instrument"
+              ]
+            }
+          }
+        },
+        "illness_experience": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      }
+    },
+    "node_formulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "axis": {
+          "enum": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "description": "Which OPD-2 axis this formulation expresses."
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "conflict": {
+                "enum": [
+                  "individuation_vs_dependency",
+                  "submission_vs_control",
+                  "need_for_care_vs_autarky",
+                  "self_worth",
+                  "guilt",
+                  "oedipal",
+                  "identity"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "passive",
+                  "active",
+                  "mixed"
+                ],
+                "description": "Processing mode. Value set proposed by the editors; to be checked against the OPD-2 manual by OPD practitioners."
+              },
+              "significance": {
+                "enum": [
+                  "very_significant",
+                  "significant",
+                  "less_significant",
+                  "not_present",
+                  "not_assessable"
+                ],
+                "description": "Rated significance of the conflict. Value set proposed by the editors; to be checked against the OPD-2 manual."
+              }
+            },
+            "required": [
+              "conflict"
+            ]
+          }
+        },
+        "limited_conflict_perception": {
+          "type": "boolean",
+          "description": "Conflicts and feelings cannot be assessed because of limited perception (rated instead of conflicts)."
+        },
+        "relationship_pattern": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "client_experiences_others": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "client_experiences_self": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "others_experience_client": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "others_respond": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "description": "Axis II relationship pattern, described from the client's and from others' perspective. Field split proposed by the editors; to be checked against the OPD-2 manual."
+        },
+        "focus": {
+          "type": "boolean",
+          "description": "Selected as an OPD-2 treatment focus."
+        }
+      }
+    },
+    "node_process": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opd_axis_ii": {
+          "type": "boolean",
+          "description": "Process observation used as material for Axis II (relationship pattern)."
+        }
+      }
+    }
+  }
+}

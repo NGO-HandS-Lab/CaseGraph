@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/profiles/jungian.schema.json",
+  "title": "CGF profile: jungian",
+  "description": "Analytical-psychology material: complexes, archetypal figures, dream/imaginal material, transference.",
+  "$comment": "Each $defs key addresses one place where extensions.jungian may appear: document, session, node_<type>, edge_<type>. Absent keys mean the profile defines nothing for that place (members are then rejected).",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "individuation_note": {
+          "type": "string",
+          "maxLength": 800
+        }
+      }
+    },
+    "node_person": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inner_figure": {
+          "type": "boolean",
+          "description": "Person node stands for an inner/archetypal figure rather than an external person."
+        },
+        "archetype": {
+          "type": "string",
+          "maxLength": 60
+        }
+      }
+    },
+    "node_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "material": {
+          "enum": [
+            "dream",
+            "active_imagination",
+            "fantasy",
+            "symbol",
+            "synchronicity"
+          ]
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "node_emotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "complex_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,63}$"
+        }
+      }
+    },
+    "node_formulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "archetype": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "polarity": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "transference_direction": {
+          "enum": [
+            "transference",
+            "countertransference",
+            "both"
+          ]
+        }
+      }
+    }
+  }
+}

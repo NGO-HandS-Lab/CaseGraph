@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/alignment.schema.json",
+  "title": "CaseGraph Format (CGF) 1.0 — adjudicated alignment",
+  "description": "Maps elements of one or more descriptions of a case to elements of a shared base, as decided by an adjudicator who is not an author of the mapped descriptions (spec/12 §5a). When present, it overrides aligns_with for the documents it covers.",
+  "type": "object",
+  "required": ["cgf_alignment", "base", "adjudicator", "documents"],
+  "additionalProperties": false,
+  "properties": {
+    "cgf_alignment": { "const": "1.0" },
+    "id": { "type": "string", "maxLength": 128 },
+    "base": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "revision": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "adjudicator": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 200 },
+        "role": { "enum": ["researcher", "clinician", "clinical_reviewer", "panel", "tool"] },
+        "identifier": { "type": "string", "maxLength": 200 },
+        "blind_to": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "description": "What the adjudicator did not see (for example author identity, rater group)." }
+      }
+    },
+    "method": { "type": "string", "maxLength": 1000, "description": "Matching rules, consensus procedure, number of adjudicators." },
+    "created": { "type": "string", "format": "date-time" },
+    "candidates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "maxLength": 64 },
+      "description": "Fixed list of candidate base elements over which presence is coded for chance-corrected agreement (spec/12 §11). Defaults to all comparable base elements."
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "map"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "description": "Id of the mapped description (a formulation or an independent case description)." },
+          "revision": { "type": "integer", "minimum": 1 },
+          "map": {
+            "type": "object",
+            "description": "Element id in the mapped document -> base element id, or null for 'no counterpart'. Elements not listed have no counterpart.",
+            "additionalProperties": { "type": ["string", "null"], "maxLength": 64 }
+          }
+        }
+      }
+    }
+  }
+}

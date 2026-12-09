@@ -1,0 +1,49 @@
+{
+  "$comment": "Digest of 08 §7 for each document: SHA-256 over the RFC 8785 form of the document without meta.integrity and meta.signatures. A sealed document carries the same value in meta.integrity.digest.",
+  "cases": [
+    {
+      "document": "../examples/adolescent-school-refusal.cgf.json",
+      "digest": "37cbef3f428b38c22d3ed0b895b7a2f0d960c67ccb42efd67635efaa9f226af1"
+    },
+    {
+      "document": "../examples/colleague-formulation.cgf.json",
+      "digest": "4b6dfc831c3bdced55249d0070478402c370f8a37d9ecfdd713eb2fa40a2bba1"
+    },
+    {
+      "document": "../examples/cpt-stuck-points.cgf.json",
+      "digest": "bad442747363c465f8910dc20746a4a0384bc48f1abf6355183433146a3b1acd"
+    },
+    {
+      "document": "../examples/jungian-dream.cgf.json",
+      "digest": "7664249423b06bdb5331acb68aa17b8865ab42e89c3bbe8d7787cc15f76dba7f"
+    },
+    {
+      "document": "../examples/marta-cbt-full.cgf.json",
+      "digest": "7d015f0ac314602e35d5d9e6106dc0c1ce94a7dec8a429a3ff471b2541a3d55b"
+    },
+    {
+      "document": "../examples/minimal.cgf.json",
+      "digest": "b1436067972ef8d4720325f566debd219a5a0397392746002630c287afebfd5f"
+    },
+    {
+      "document": "../examples/opd2-psychodynamic.cgf.json",
+      "digest": "bc44888da21a478457c602ce194185d5671a87515f7c082daf7761f8fbdd55a6"
+    },
+    {
+      "document": "../examples/student-formulation.cgf.json",
+      "digest": "bdf66f676c3f18426d0edf150f816cc7157a6b803d07317c9d2a266a3dd51bcf"
+    },
+    {
+      "document": "documents/fictional.cgf.json",
+      "digest": "091c0fb917591d8a38ea2a5c5b642aca6c161e51c3bbcbdcff864eec63d0d697"
+    },
+    {
+      "document": "documents/real.cgf.json",
+      "digest": "e6f396136413a7055a2024178c23ef547a0b7e1486ae1d0a981e9dff8f13a944"
+    },
+    {
+      "document": "documents/real-sealed.cgf.json",
+      "digest": "e6f396136413a7055a2024178c23ef547a0b7e1486ae1d0a981e9dff8f13a944"
+    }
+  ]
+}

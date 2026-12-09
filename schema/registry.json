@@ -1,0 +1,351 @@
+{
+  "$comment": "CGF 1.0 vocabulary registry. All vocabularies here are OPEN: values outside the list are valid but produce a Level 3 notice (CGF-L010) unless prefixed with 'x:' or a declared profile id and ':'. Sources for each list are given in its _source member and in reviews/2026-10-29-vocabulary-review.md.",
+  "version": "1.0-draft.7",
+  "methods": {
+    "cbt": "Cognitive Behavioural Therapy",
+    "cpt": "Cognitive Processing Therapy",
+    "jungian": "Jungian / analytical psychology",
+    "systemic": "Systemic / family systems therapy",
+    "psychodynamic": "Psychodynamic psychotherapy (profile opd2 for OPD-2 diagnosis)",
+    "pbt": "Process-based therapy (profile pbt)",
+    "integrative": "Integrative practice; components are listed in treatment_context.methods"
+  },
+  "relationship_kinds": {
+    "parent_of": {
+      "inverse": "child_of",
+      "symmetric": false
+    },
+    "child_of": {
+      "inverse": "parent_of",
+      "symmetric": false
+    },
+    "stepparent_of": {
+      "inverse": "stepchild_of",
+      "symmetric": false
+    },
+    "stepchild_of": {
+      "inverse": "stepparent_of",
+      "symmetric": false
+    },
+    "grandparent_of": {
+      "inverse": "grandchild_of",
+      "symmetric": false
+    },
+    "grandchild_of": {
+      "inverse": "grandparent_of",
+      "symmetric": false
+    },
+    "sibling": {
+      "symmetric": true
+    },
+    "half_sibling": {
+      "symmetric": true
+    },
+    "spouse": {
+      "symmetric": true
+    },
+    "partner": {
+      "symmetric": true
+    },
+    "ex_partner": {
+      "symmetric": true
+    },
+    "relative": {
+      "symmetric": true
+    },
+    "friend": {
+      "symmetric": true
+    },
+    "best_friend": {
+      "symmetric": true
+    },
+    "acquaintance": {
+      "symmetric": true
+    },
+    "colleague": {
+      "symmetric": true
+    },
+    "manager_of": {
+      "inverse": "reports_to",
+      "symmetric": false
+    },
+    "reports_to": {
+      "inverse": "manager_of",
+      "symmetric": false
+    },
+    "mentor_of": {
+      "inverse": "mentee_of",
+      "symmetric": false
+    },
+    "mentee_of": {
+      "inverse": "mentor_of",
+      "symmetric": false
+    },
+    "teacher_of": {
+      "inverse": "student_of",
+      "symmetric": false
+    },
+    "student_of": {
+      "inverse": "teacher_of",
+      "symmetric": false
+    },
+    "classmate": {
+      "symmetric": true
+    },
+    "roommate": {
+      "symmetric": true
+    },
+    "neighbor": {
+      "symmetric": true
+    },
+    "caregiver_of": {
+      "inverse": "cared_for_by",
+      "symmetric": false
+    },
+    "cared_for_by": {
+      "inverse": "caregiver_of",
+      "symmetric": false
+    },
+    "prior_therapist_of": {
+      "inverse": "prior_client_of",
+      "symmetric": false
+    },
+    "prior_client_of": {
+      "inverse": "prior_therapist_of",
+      "symmetric": false
+    },
+    "authority_over": {
+      "inverse": "subordinate_to",
+      "symmetric": false
+    },
+    "subordinate_to": {
+      "inverse": "authority_over",
+      "symmetric": false
+    },
+    "legal_guardian_of": {
+      "inverse": "ward_of",
+      "symmetric": false
+    },
+    "ward_of": {
+      "inverse": "legal_guardian_of",
+      "symmetric": false
+    },
+    "foster_parent_of": {
+      "inverse": "foster_child_of",
+      "symmetric": false
+    },
+    "foster_child_of": {
+      "inverse": "foster_parent_of",
+      "symmetric": false
+    },
+    "adoptive_parent_of": {
+      "inverse": "adopted_child_of",
+      "symmetric": false
+    },
+    "adopted_child_of": {
+      "inverse": "adoptive_parent_of",
+      "symmetric": false
+    },
+    "other": {
+      "symmetric": true
+    }
+  },
+  "emotions": [
+    "anger",
+    "anxiety",
+    "fear",
+    "sadness",
+    "shame",
+    "guilt",
+    "disgust",
+    "contempt",
+    "envy",
+    "jealousy",
+    "loneliness",
+    "hopelessness",
+    "helplessness",
+    "numbness",
+    "irritability",
+    "joy",
+    "pride",
+    "relief",
+    "love",
+    "gratitude",
+    "hope",
+    "calm",
+    "confusion",
+    "ambivalence"
+  ],
+  "cognitive_distortions": {
+    "_source": "Beck's twelve (as commonly listed), Burns' checklist (Feeling Good), Leahy's extended list; scheme given per value.",
+    "all_or_nothing": [
+      "beck",
+      "burns"
+    ],
+    "catastrophizing": [
+      "beck",
+      "leahy"
+    ],
+    "emotional_reasoning": [
+      "beck",
+      "burns"
+    ],
+    "discounting_the_positive": [
+      "beck",
+      "burns"
+    ],
+    "labeling": [
+      "beck",
+      "burns"
+    ],
+    "magnification_minimization": [
+      "beck",
+      "burns"
+    ],
+    "mental_filter": [
+      "beck",
+      "burns"
+    ],
+    "mind_reading": [
+      "beck",
+      "burns"
+    ],
+    "fortune_telling": [
+      "burns",
+      "leahy"
+    ],
+    "jumping_to_conclusions": [
+      "burns"
+    ],
+    "overgeneralization": [
+      "beck",
+      "burns"
+    ],
+    "personalization": [
+      "beck",
+      "leahy"
+    ],
+    "blaming": [
+      "burns",
+      "leahy"
+    ],
+    "should_statements": [
+      "beck",
+      "burns"
+    ],
+    "tunnel_vision": [
+      "beck"
+    ],
+    "unfair_comparisons": [
+      "leahy"
+    ],
+    "what_if": [
+      "leahy"
+    ],
+    "regret_orientation": [
+      "leahy"
+    ]
+  },
+  "defense_mechanisms": {
+    "_source": "DSM-IV-TR Defensive Functioning Scale (7 levels); regression added as a classic psychoanalytic term outside the DFS hierarchy.",
+    "_levels": [
+      "high_adaptive",
+      "mental_inhibitions",
+      "minor_image_distorting",
+      "disavowal",
+      "major_image_distorting",
+      "action",
+      "defensive_dysregulation"
+    ],
+    "anticipation": "high_adaptive",
+    "affiliation": "high_adaptive",
+    "altruism": "high_adaptive",
+    "humor": "high_adaptive",
+    "self_assertion": "high_adaptive",
+    "self_observation": "high_adaptive",
+    "sublimation": "high_adaptive",
+    "suppression": "high_adaptive",
+    "displacement": "mental_inhibitions",
+    "dissociation": "mental_inhibitions",
+    "intellectualization": "mental_inhibitions",
+    "isolation_of_affect": "mental_inhibitions",
+    "reaction_formation": "mental_inhibitions",
+    "repression": "mental_inhibitions",
+    "undoing": "mental_inhibitions",
+    "devaluation": "minor_image_distorting",
+    "idealization": "minor_image_distorting",
+    "omnipotence": "minor_image_distorting",
+    "denial": "disavowal",
+    "projection": "disavowal",
+    "rationalization": "disavowal",
+    "autistic_fantasy": "major_image_distorting",
+    "projective_identification": "major_image_distorting",
+    "splitting": "major_image_distorting",
+    "acting_out": "action",
+    "apathetic_withdrawal": "action",
+    "help_rejecting_complaining": "action",
+    "passive_aggression": "action",
+    "delusional_projection": "defensive_dysregulation",
+    "psychotic_denial": "defensive_dysregulation",
+    "psychotic_distortion": "defensive_dysregulation",
+    "regression": null,
+    "_note": "Level assignments follow the editors' reading of DSM-IV-TR Appendix B (Defensive Functioning Scale), not yet checked against the printed primary source. They differ from Perry's Defense Mechanism Rating Scales (DMRS), which, for example, split mental inhibitions into obsessional and neurotic levels and place autistic fantasy at the disavowal level; a document using DMRS should say so in clinical_presentation.notes or a profile."
+  },
+  "clinical_markers": [
+    "authoritarian",
+    "alcohol_misuse",
+    "chronic_illness",
+    "diabetes",
+    "violence_history",
+    "emotionally_unavailable",
+    "overprotective",
+    "perfectionist",
+    "high_conflict",
+    "supportive"
+  ],
+  "genogram_qualities": {
+    "_source": "Emotional relationship types after GenoPro (genopro.com/genogram/emotional-relationships) and McGoldrick, Gerson & Petry, Genograms (4th ed., 2020).",
+    "unspecified": "connection without a stated quality",
+    "close": "close, warm bond",
+    "very_close": "very close bond",
+    "harmonious": "harmonious, cooperative",
+    "fused": "enmeshed, fused",
+    "fused_hostile": "enmeshed and hostile",
+    "distant": "emotionally distant",
+    "indifferent": "indifferent, apathetic",
+    "never_met": "never met",
+    "conflictual": "conflict, discord",
+    "hostile": "hostile",
+    "distant_hostile": "distant and hostile",
+    "distrust": "distrust",
+    "cutoff": "emotional or physical cutoff",
+    "cutoff_repaired": "cutoff later repaired",
+    "abusive": "abuse (see abuse_type)",
+    "violent": "violence",
+    "neglectful": "neglect",
+    "controlling": "controlling (directed)",
+    "manipulative": "manipulative (directed)",
+    "focused_on": "focused on (directed)"
+  },
+  "attachment": {
+    "_source": "Bartholomew & Horowitz (1991) four-category model; Adult Attachment Interview classifications (Main, Goldwyn & Hesse); dimensional anxiety/avoidance (Brennan, Clark & Shaver 1998).",
+    "bartholomew_horowitz": [
+      "secure",
+      "preoccupied",
+      "dismissing",
+      "fearful"
+    ],
+    "aai": [
+      "secure_autonomous",
+      "dismissing",
+      "preoccupied",
+      "cannot_classify"
+    ],
+    "clinical_informal": [
+      "secure",
+      "anxious",
+      "avoidant",
+      "disorganized"
+    ]
+  }
+}

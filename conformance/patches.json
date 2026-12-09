@@ -1,0 +1,1149 @@
+{
+  "$comment": "CaseGraph Patch conformance cases (spec/09 §1, 10 §2). Apply \"patch\" (or the JSON text in \"patch_text\") to \"document\". expect.ok says whether the patch is applied; expect.error_codes is the set of distinct error codes a processor reports when it is not. For applied patches expect.revision and expect.digest (08 §7) describe the resulting document.",
+  "cases": [
+    {
+      "id": "ok-author-update",
+      "description": "The author changes an established node and a reported one",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "sam",
+            "merge": {
+              "demographics": {
+                "age": 31
+              }
+            }
+          },
+          {
+            "op": "set_epistemic",
+            "id": "sym_sleep",
+            "status": "confirmed",
+            "rationale": "Sleep diary kept for two weeks"
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "error_codes": [],
+        "revision": 2,
+        "digest": "e1a8509fe31eafeb917e7845306ba8963ede87c6bb84d7b8799bb0aeaeb87c2b"
+      }
+    },
+    {
+      "id": "ok-ai-adds-own-hypothesis",
+      "description": "An AI actor adds a hypothesis marked as its own",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "add_node",
+            "node": {
+              "id": "dx1",
+              "type": "diagnosis",
+              "label": "Insomnia disorder",
+              "status": "provisional",
+              "epistemic": {
+                "status": "hypothesized",
+                "source": "ai_generated",
+                "asserted_by": "ai",
+                "actor_id": "model-1"
+              }
+            }
+          },
+          {
+            "op": "add_edge",
+            "edge": {
+              "id": "e_dx1",
+              "type": "has",
+              "source": "sam",
+              "target": "dx1",
+              "epistemic": {
+                "status": "hypothesized",
+                "source": "ai_generated",
+                "asserted_by": "ai",
+                "actor_id": "model-1"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "error_codes": [],
+        "revision": 2,
+        "digest": "f134e7be9ee447bac8df61447533cb381a435a57d6671ac0ff63eaf2a800b689"
+      }
+    },
+    {
+      "id": "ok-ai-updates-own-element",
+      "description": "An AI actor changes an element it asserted itself",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "hyp_ai",
+            "merge": {
+              "statement": "If I stop worrying, I will miss a danger"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "error_codes": [],
+        "revision": 2,
+        "digest": "7db4e22577fe3102dd3aae84676f37c47b6087e86443ee53a75a54f60eab6ac3"
+      }
+    },
+    {
+      "id": "ok-clinician-confirms-own-hypothesis",
+      "description": "A clinician who is not the author confirms a hypothesis of their own, in a session",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "clinician",
+          "id": "clin-1"
+        },
+        "ops": [
+          {
+            "op": "set_epistemic",
+            "id": "hyp_cl",
+            "status": "confirmed"
+          }
+        ],
+        "session_ref": "s1"
+      },
+      "expect": {
+        "ok": true,
+        "error_codes": [],
+        "revision": 2,
+        "digest": "7a74425cfc235e2b06dea45e7e06c27565347bfbe3adaa1d52e92805b47d5e87"
+      }
+    },
+    {
+      "id": "ok-patch-on-sealed-document",
+      "description": "A patch with \"created\" on a sealed document: the result is re-sealed over its final state",
+      "document": "documents/real-sealed.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002",
+          "base_digest": "e6f396136413a7055a2024178c23ef547a0b7e1486ae1d0a981e9dff8f13a944"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "req1",
+            "merge": {
+              "urgency": "chronic"
+            }
+          }
+        ],
+        "created": "2026-11-19T10:00:00Z"
+      },
+      "expect": {
+        "ok": true,
+        "error_codes": [],
+        "revision": 2,
+        "digest": "4682743b911170c0d4fa5a819a81c81a62e30a9fad1e6675a1ca275b921ca2a8",
+        "integrity": "verified"
+      }
+    },
+    {
+      "id": "e201-schema",
+      "description": "Operation without its required member",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "sam"
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E201"
+        ]
+      }
+    },
+    {
+      "id": "e201-prototype-key",
+      "description": "A merge that names __proto__ (given as JSON text in \"patch_text\")",
+      "document": "documents/real.cgf.json",
+      "patch_text": "{\"cgp_version\":\"1.0\",\"target\":{\"id\":\"urn:uuid:c0f0c0f0-0000-4000-8000-000000000002\"},\"actor\":{\"kind\":\"author\",\"id\":\"author-a\"},\"ops\":[{\"op\":\"update_node\",\"id\":\"sym_sleep\",\"merge\":{\"__proto__\":{\"epistemic\":{\"status\":\"confirmed\"}}}}]}",
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E201"
+        ]
+      }
+    },
+    {
+      "id": "e202-wrong-target",
+      "description": "Patch written for another document",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000000"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "req1",
+            "merge": {
+              "urgency": "chronic"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E202"
+        ]
+      }
+    },
+    {
+      "id": "e202-base-revision",
+      "description": "base_revision does not match",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002",
+          "base_revision": 7
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "req1",
+            "merge": {
+              "urgency": "chronic"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E202"
+        ]
+      }
+    },
+    {
+      "id": "e202-base-digest",
+      "description": "base_digest does not match",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002",
+          "base_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "req1",
+            "merge": {
+              "urgency": "chronic"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E202"
+        ]
+      }
+    },
+    {
+      "id": "e203-non-author-established",
+      "description": "A clinician who is not the author creates an established element",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "clinician",
+          "id": "clin-1"
+        },
+        "ops": [
+          {
+            "op": "add_node",
+            "node": {
+              "id": "n1",
+              "type": "symptom",
+              "label": "Early waking",
+              "domain": "sleep",
+              "epistemic": {
+                "status": "established",
+                "source": "observation",
+                "asserted_by": "clinician"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E203"
+        ]
+      }
+    },
+    {
+      "id": "e203-empty-epistemic-in-fictional-case",
+      "description": "In a fictional case an empty epistemic object means established",
+      "document": "documents/fictional.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000001"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "add_node",
+            "node": {
+              "id": "n1",
+              "type": "symptom",
+              "label": "Early waking",
+              "domain": "sleep",
+              "epistemic": {}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E203",
+          "CGF-E204"
+        ]
+      }
+    },
+    {
+      "id": "e204-no-epistemic",
+      "description": "A non-author adds an element without epistemic",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "clinician",
+          "id": "clin-1"
+        },
+        "ops": [
+          {
+            "op": "add_node",
+            "node": {
+              "id": "n1",
+              "type": "symptom",
+              "label": "Early waking",
+              "domain": "sleep"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E204"
+        ]
+      }
+    },
+    {
+      "id": "e204-ai-not-marked",
+      "description": "An AI actor adds an element that says a clinician asserted it",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "add_node",
+            "node": {
+              "id": "n1",
+              "type": "symptom",
+              "label": "Early waking",
+              "domain": "sleep",
+              "epistemic": {
+                "status": "hypothesized",
+                "source": "observation",
+                "asserted_by": "clinician"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E204"
+        ]
+      }
+    },
+    {
+      "id": "e204-ai-removes-its-marking",
+      "description": "An AI actor rewrites asserted_by on its own element",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "hyp_ai",
+            "merge": {
+              "epistemic": {
+                "asserted_by": "clinician",
+                "source": "observation"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E204"
+        ]
+      }
+    },
+    {
+      "id": "e205-unknown-target",
+      "description": "Operation on an element that does not exist",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "nobody",
+            "merge": {
+              "label": "Someone"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E205"
+        ]
+      }
+    },
+    {
+      "id": "e206-change-type",
+      "description": "A merge that changes type",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "sym_sleep",
+            "merge": {
+              "type": "emotion"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E206"
+        ]
+      }
+    },
+    {
+      "id": "e207-illegal-transition",
+      "description": "A clinician moves their own hypothesis to established",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "clinician",
+          "id": "clin-1"
+        },
+        "ops": [
+          {
+            "op": "set_epistemic",
+            "id": "hyp_cl",
+            "status": "established"
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E207"
+        ]
+      }
+    },
+    {
+      "id": "e207-ai-confirms-own-hypothesis",
+      "description": "An AI actor confirms its own hypothesis",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "set_epistemic",
+            "id": "hyp_ai",
+            "status": "confirmed"
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E207"
+        ]
+      }
+    },
+    {
+      "id": "e207-status-removed",
+      "description": "An AI actor deletes the status of its own hypothesis (it would count as reported)",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "hyp_ai",
+            "merge": {
+              "epistemic": {
+                "status": null
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E207"
+        ]
+      }
+    },
+    {
+      "id": "e208-no-cascade",
+      "description": "The author removes a node with edges, without cascade",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "author-a"
+        },
+        "ops": [
+          {
+            "op": "remove_node",
+            "id": "sym_sleep"
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E208"
+        ]
+      }
+    },
+    {
+      "id": "e209-established",
+      "description": "An AI actor changes an established node",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "sam",
+            "merge": {
+              "label": "Samuel"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e209-not-own-risk",
+      "description": "An AI actor rewrites a reported risk that the author asserted",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "risk_screen",
+            "merge": {
+              "status": "denied",
+              "level": "none"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e209-not-own-status",
+      "description": "An AI actor refutes a statement of the author",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "set_epistemic",
+            "id": "sym_sleep",
+            "status": "refuted"
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e209-other-model",
+      "description": "Another model changes the first model's hypothesis",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-2"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "hyp_ai",
+            "merge": {
+              "label": "Something else entirely"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e209-cascade",
+      "description": "An AI actor removes a reported node with cascade; the cascade would remove an established fact",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "remove_node",
+            "id": "sym_sleep",
+            "cascade": true
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e209-assessment",
+      "description": "An AI actor changes an established score",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "update_assessment",
+            "id": "a_isi",
+            "merge": {
+              "score": {
+                "value": 3
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e209-session",
+      "description": "An AI actor rewrites a session record",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai",
+          "id": "model-1"
+        },
+        "ops": [
+          {
+            "op": "update_session",
+            "id": "s1",
+            "merge": {
+              "summary": "Nothing of note."
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e209-document",
+      "description": "A non-author changes meta",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "clinician",
+          "id": "clin-1"
+        },
+        "ops": [
+          {
+            "op": "update_document",
+            "merge": {
+              "meta": {
+                "title": "Another title"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E209"
+        ]
+      }
+    },
+    {
+      "id": "e210-not-a-listed-author",
+      "description": "Actor declares \"author\" with an id that meta.authors does not list",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "author",
+          "id": "someone-else"
+        },
+        "ops": [
+          {
+            "op": "update_node",
+            "id": "req1",
+            "merge": {
+              "urgency": "chronic"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E210"
+        ]
+      }
+    },
+    {
+      "id": "e207-assessment-confirmed-by-ai",
+      "description": "An AI actor confirms an assessment it added: confirming is done by a person, as for nodes",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai"
+        },
+        "ops": [
+          {
+            "op": "add_assessment",
+            "assessment": {
+              "id": "ai_a1",
+              "instrument": {
+                "name": "PHQ-9",
+                "registry_id": "phq9"
+              },
+              "subject": "sam",
+              "date": "2026-11-01",
+              "score": {
+                "value": 12,
+                "min": 0,
+                "max": 27
+              },
+              "epistemic": {
+                "status": "hypothesized",
+                "source": "ai_generated",
+                "asserted_by": "ai"
+              }
+            }
+          },
+          {
+            "op": "update_assessment",
+            "id": "ai_a1",
+            "merge": {
+              "epistemic": {
+                "status": "confirmed"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E207"
+        ]
+      }
+    },
+    {
+      "id": "e207-assessment-established-by-ai",
+      "description": "An AI actor makes its own assessment established",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai"
+        },
+        "ops": [
+          {
+            "op": "add_assessment",
+            "assessment": {
+              "id": "ai_a1",
+              "instrument": {
+                "name": "PHQ-9",
+                "registry_id": "phq9"
+              },
+              "subject": "sam",
+              "date": "2026-11-01",
+              "score": {
+                "value": 12,
+                "min": 0,
+                "max": 27
+              },
+              "epistemic": {
+                "status": "hypothesized",
+                "source": "ai_generated",
+                "asserted_by": "ai"
+              }
+            }
+          },
+          {
+            "op": "update_assessment",
+            "id": "ai_a1",
+            "merge": {
+              "epistemic": {
+                "status": "established"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E207"
+        ]
+      }
+    },
+    {
+      "id": "e204-assessment-asserted-by-changed",
+      "description": "An AI actor rewrites who asserted its assessment",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai"
+        },
+        "ops": [
+          {
+            "op": "add_assessment",
+            "assessment": {
+              "id": "ai_a1",
+              "instrument": {
+                "name": "PHQ-9",
+                "registry_id": "phq9"
+              },
+              "subject": "sam",
+              "date": "2026-11-01",
+              "score": {
+                "value": 12,
+                "min": 0,
+                "max": 27
+              },
+              "epistemic": {
+                "status": "hypothesized",
+                "source": "ai_generated",
+                "asserted_by": "ai"
+              }
+            }
+          },
+          {
+            "op": "update_assessment",
+            "id": "ai_a1",
+            "merge": {
+              "epistemic": {
+                "asserted_by": "author"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error_codes": [
+          "CGF-E204"
+        ]
+      }
+    },
+    {
+      "id": "ok-assessment-own-score",
+      "description": "An AI actor corrects the score of an assessment it added itself",
+      "document": "documents/real.cgf.json",
+      "patch": {
+        "cgp_version": "1.0",
+        "target": {
+          "id": "urn:uuid:c0f0c0f0-0000-4000-8000-000000000002"
+        },
+        "actor": {
+          "kind": "ai"
+        },
+        "ops": [
+          {
+            "op": "add_assessment",
+            "assessment": {
+              "id": "ai_a1",
+              "instrument": {
+                "name": "PHQ-9",
+                "registry_id": "phq9"
+              },
+              "subject": "sam",
+              "date": "2026-11-01",
+              "score": {
+                "value": 12,
+                "min": 0,
+                "max": 27
+              },
+              "epistemic": {
+                "status": "hypothesized",
+                "source": "ai_generated",
+                "asserted_by": "ai"
+              }
+            }
+          },
+          {
+            "op": "update_assessment",
+            "id": "ai_a1",
+            "merge": {
+              "score": {
+                "value": 13
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "error_codes": [],
+        "revision": 2,
+        "digest": "79c6b1883f79f36ef96529f77784ec18fc0f9e14698259fc0909cea987bd2a10"
+      }
+    }
+  ]
+}

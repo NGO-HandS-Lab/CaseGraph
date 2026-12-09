@@ -1,0 +1,10 @@
+{
+  "$comment": "TEST PRIVATE KEY, published on purpose so that implementers can reproduce the Ed25519 signature of \"signed-by-author\" (Ed25519 signatures are deterministic). Never use it for anything else.",
+  "kid": "test-author-a",
+  "jwk": {
+    "crv": "Ed25519",
+    "d": "cTUGr-bZwGSuasfC5Eboau6kjtlAQqELeDbutp71DIE",
+    "x": "SNZv9MVH58Xj_cC5Rm57tfYz8skq1YIsC2jBLSyfU0Y",
+    "kty": "OKP"
+  }
+}

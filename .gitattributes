@@ -1,0 +1,4 @@
+# Conformance fixtures are compared byte for byte (conformance/README.md): keep LF on every platform.
+conformance/** text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use CaseGraph Format, please cite it as below. This is a draft; cite the draft number."
+title: "CaseGraph Format (CGF) 1.0 — Draft 7"
+type: software
+authors:
+  - family-names: "Novak"
+    given-names: "Vladyslav"
+    orcid: "https://orcid.org/0009-0006-0369-9605"
+    affiliation: "HandS Lab"
+  - name: "HandS Lab"
+version: "1.0-draft.7"
+date-released: "2026-12-09"
+url: "https://handslab.org/casegraph/"
+repository-code: "https://github.com/NGO-HandS-Lab/CaseGraph"
+abstract: "An open standard for describing psychological and psychotherapeutic cases as a typed graph and exchanging those descriptions: specification, JSON Schemas, registries, examples and reference tools. Draft; not clinically validated. Licences: the specification text is CC BY 4.0 (LICENSE-docs); schemas, tools, fixtures and examples are Apache-2.0 (LICENSE)."
+keywords:
+  - psychotherapy
+  - case formulation
+  - data standard
+  - JSON Schema
+license: Apache-2.0

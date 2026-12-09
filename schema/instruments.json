@@ -1,0 +1,1067 @@
+{
+  "$comment": "CGF instrument registry (spec/05 §3). Facts verified against the listed sources on 2026-10-29 (entries of Draft 4) and 2026-11-06 (entries added in Draft 6). The registry stores identification, score ranges and published bands only, never item wording. null means not verified, not 'does not exist'. Licence terms and thresholds of C-SSRS, HADS, CORE-OM, ORS, WAI-SR, PHQ-A and the Ukrainian notes of PCL-5 and PHQ-9 were checked again on 2026-11-19; what could not be read stays null or is said to be unverified in the entry.",
+  "version": "1.0-draft.7",
+  "verified_on": "2026-11-19",
+  "instruments": [
+    {
+      "id": "phq-9",
+      "name": "PHQ-9",
+      "full_name": "Patient Health Questionnaire-9",
+      "construct": "depression severity",
+      "items": 9,
+      "score": {
+        "min": 0,
+        "max": 27,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 4,
+          "label": "minimal"
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "label": "mild"
+        },
+        {
+          "min": 10,
+          "max": 14,
+          "label": "moderate"
+        },
+        {
+          "min": 15,
+          "max": 19,
+          "label": "moderately_severe"
+        },
+        {
+          "min": 20,
+          "max": 27,
+          "label": "severe"
+        }
+      ],
+      "screening": "total >= 10; any positive answer on item 9 (thoughts of death or self-harm) needs follow-up, whatever the total",
+      "codes": {
+        "loinc_total": "44261-6",
+        "loinc_panel": "44249-1"
+      },
+      "licence": {
+        "status": "free",
+        "note": "Copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute.",
+        "url": "https://loinc.org/44261-6/"
+      },
+      "ukrainian": {
+        "version": true,
+        "validation": null,
+        "note": "Used in the Ministry of Health of Ukraine unified clinical protocol 'Depression' (Order No. 1003, 2014) for severity and response monitoring. Order No. 1265 of 19 July 2024 (protocol on acute stress reaction, PTSD and adjustment disorders) uses the PHQ-9 as the further screen for a possible depressive disorder after a positive answer on its PTSD screening questionnaire (checked 2026-11-19). Kohut A, Chaban O. The evaluation of psychometric properties of the Ukrainian versions of PCL-5, PHQ-9 and GAD-7 scales. Psychosomatic Medicine and General Practice 2025;10(1), https://e-medjournal.com/index.php/psp/article/view/597 (read 2026-11-19): 111 Ukrainian-speaking adults after war-related traumatic stress, all with sleep disturbance, about 77% women, 70% aged 18-25. Cronbach's alpha of the PHQ-9 was 0.842; the PHQ-9 total correlated with the GAD-7 total (r = 0.82) and the PCL-5 total (r = 0.83). The study reports internal consistency and correlations between the three scales only; it does not examine factor structure, test-retest reliability, criterion validity or cut-off scores, so validation stays null.",
+        "urls": [
+          "https://www.dec.gov.ua/wp-content/uploads/2019/11/2014_1003_ykpmd_depresiya.pdf",
+          "https://www.dec.gov.ua/wp-content/uploads/2024/07/1265_19072024_ykpmd_ptsr_dod.pdf",
+          "https://e-medjournal.com/index.php/psp/article/view/597"
+        ]
+      },
+      "sources": [
+        "https://loinc.org/44261-6/",
+        "https://loinc.org/44249-1"
+      ],
+      "reference": "Kroenke K, Spitzer RL, Williams JB. J Gen Intern Med 2001;16(9):606-613."
+    },
+    {
+      "id": "gad-7",
+      "name": "GAD-7",
+      "full_name": "Generalized Anxiety Disorder 7-item scale",
+      "construct": "generalized anxiety severity",
+      "items": 7,
+      "score": {
+        "min": 0,
+        "max": 21,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 4,
+          "label": "minimal"
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "label": "mild"
+        },
+        {
+          "min": 10,
+          "max": 14,
+          "label": "moderate"
+        },
+        {
+          "min": 15,
+          "max": 21,
+          "label": "severe"
+        }
+      ],
+      "screening": "total >= 10",
+      "codes": {
+        "loinc_total": "70274-6",
+        "loinc_panel": "69737-5"
+      },
+      "licence": {
+        "status": "free",
+        "note": "Copyright Pfizer Inc.; no permission required.",
+        "url": "https://loinc.org/69737-5"
+      },
+      "ukrainian": {
+        "version": true,
+        "validation": "Aleksina N, Gerasimenko O, Lavrynenko D, Savchenko O. Ukrainian adaptation of the GAD-7. Insight: The Psychological Dimensions of Society 2024;(11):77-103. doi:10.32999/2663-970X/2024-11-5",
+        "note": "Additional reliability report: Kohut A, Chaban O. The evaluation of psychometric properties of the Ukrainian versions of PCL-5, PHQ-9 and GAD-7 scales. Psychosomatic Medicine and General Practice 2025;10(1), https://e-medjournal.com/index.php/psp/article/view/597 (read 2026-11-19): 111 Ukrainian-speaking adults after war-related traumatic stress, all with sleep disturbance, about 77% women, 70% aged 18-25. Cronbach's alpha of the GAD-7 was 0.881; the GAD-7 total correlated with the PHQ-9 total (r = 0.82) and the PCL-5 total (r = 0.85). No factor structure, criterion validity or cut-off scores.",
+        "urls": [
+          "https://insight.journal.kspu.edu/index.php/insight/article/view/180",
+          "https://e-medjournal.com/index.php/psp/article/view/597"
+        ]
+      },
+      "sources": [
+        "https://loinc.org/69737-5",
+        "https://depts.washington.edu/psychres/wordpress/wp-content/uploads/2017/09/gad7_ref.pdf"
+      ],
+      "reference": "Spitzer RL, Kroenke K, Williams JBW, Löwe B. Arch Intern Med 2006;166:1092-1097.",
+      "population_notes": [
+        {
+          "population": "adolescents (clinical, generalized anxiety disorder)",
+          "note": "In adolescents with GAD, totals >= 11 and >= 17 gave the best balance of sensitivity and specificity for moderate and severe anxiety respectively.",
+          "reference": "Mossman SA, Luft MJ, Schroeder HK, et al. The Generalized Anxiety Disorder 7-item scale in adolescents with generalized anxiety disorder: signal detection and validation. Ann Clin Psychiatry 2017. PMID 29069107.",
+          "sources": [
+            "https://www.pubmed.gov/29069107/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcl-5",
+      "name": "PCL-5",
+      "full_name": "PTSD Checklist for DSM-5",
+      "construct": "PTSD symptom severity (DSM-5)",
+      "items": 20,
+      "score": {
+        "min": 0,
+        "max": 80,
+        "direction": "higher_is_worse"
+      },
+      "bands": null,
+      "screening": "31-33 suggested for probable PTSD; choose by population and purpose",
+      "codes": {
+        "loinc_total": "101698-9",
+        "loinc_panel": "101697-1"
+      },
+      "licence": {
+        "status": "free",
+        "note": "Developed by the US National Center for PTSD; freely available, permission not required (as stated by PhenX).",
+        "url": "https://www.phenxtoolkit.org/protocols/view/122002"
+      },
+      "ukrainian": {
+        "version": true,
+        "validation": null,
+        "note": "Ukrainian versions are in use; a 2025 review reports no psychometrically validated Ukrainian PCL-5 known to its authors. The Ministry of Health unified clinical protocol 'Acute stress reaction. Post-traumatic stress disorder. Adjustment disorders' (Order No. 1265 of 19 July 2024) requires the PCL-5 for self-assessment and for following PTSD symptoms over time; no threshold score was found in the part of the protocol read (checked 2026-11-19). Kohut A, Chaban O. The evaluation of psychometric properties of the Ukrainian versions of PCL-5, PHQ-9 and GAD-7 scales. Psychosomatic Medicine and General Practice 2025;10(1), https://e-medjournal.com/index.php/psp/article/view/597 (read 2026-11-19): 111 Ukrainian-speaking adults after war-related traumatic stress, all with sleep disturbance, about 77% women, 70% aged 18-25. Cronbach's alpha of the PCL-5 was 0.954 for all 20 items (intrusion 0.891, avoidance 0.779, negative alterations 0.893, hyperarousal 0.852); the PCL-5 total correlated with the PHQ-9 total (r = 0.83) and the GAD-7 total (r = 0.85). The study reports internal consistency and correlations between the three scales only; it does not examine factor structure, test-retest reliability, criterion validity or cut-off scores, so validation stays null. The same paper cites an earlier adaptation that has not been read: Bezsheiko V. Adaptation of the Scale for Clinical Diagnosis of PTSD and the 'PTSD Symptom Checklist' questionnaire for the Ukrainian population. Psychosomatic Medicine and General Practice 2016;1(1):e010108.",
+        "urls": [
+          "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1659301/full",
+          "https://www.dec.gov.ua/wp-content/uploads/2024/07/1265_19072024_ykpmd_ptsr_dod.pdf",
+          "https://e-medjournal.com/index.php/psp/article/view/597"
+        ]
+      },
+      "sources": [
+        "https://loinc.org/101697-1/panel",
+        "https://istss.org/clinical-resources/adult-trauma-assessments/ptsd-checklist-for-dsm-5/"
+      ],
+      "reference": "Weathers FW et al. 2013; Blevins CA et al. 2015."
+    },
+    {
+      "id": "isi",
+      "name": "ISI",
+      "full_name": "Insomnia Severity Index",
+      "construct": "insomnia severity",
+      "items": 7,
+      "score": {
+        "min": 0,
+        "max": 28,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 7,
+          "label": "no_clinically_significant_insomnia"
+        },
+        {
+          "min": 8,
+          "max": 14,
+          "label": "subthreshold"
+        },
+        {
+          "min": 15,
+          "max": 21,
+          "label": "clinical_moderate"
+        },
+        {
+          "min": 22,
+          "max": 28,
+          "label": "clinical_severe"
+        }
+      ],
+      "screening": null,
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "licence_required",
+        "note": "Copyright Prof. Charles M. Morin; licence requests via Mapi Research Trust (ePROVIDE).",
+        "url": "https://eprovide.mapi-trust.org/isi-insomnia-severity-index/"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://www.cets.ulaval.ca/sites/cets.ulaval.ca/files/insomnia_severity_index.pdf"
+      ],
+      "reference": "Morin CM 1993-2006."
+    },
+    {
+      "id": "who-5",
+      "name": "WHO-5",
+      "full_name": "WHO-Five Well-Being Index",
+      "construct": "subjective well-being",
+      "items": 5,
+      "score": {
+        "min": 0,
+        "max": 25,
+        "direction": "higher_is_better",
+        "note": "raw score; x4 gives a percentage 0-100"
+      },
+      "bands": null,
+      "screening": "raw < 13 (percentage < 50): poor well-being, assess for depression",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "free_non_commercial",
+        "note": "CC BY-NC-SA 3.0 IGO (World Health Organization, 2024).",
+        "url": "https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://karger.com/pps/article/84/3/167/282903/The-WHO-5-Well-Being-Index-A-Systematic-Review-of"
+      ],
+      "reference": "Topp CW et al. Psychother Psychosom 2015;84(3):167-176."
+    },
+    {
+      "id": "k10",
+      "name": "K10",
+      "full_name": "Kessler Psychological Distress Scale",
+      "construct": "non-specific psychological distress",
+      "items": 10,
+      "score": {
+        "min": 10,
+        "max": 50,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 10,
+          "max": 15,
+          "label": "low"
+        },
+        {
+          "min": 16,
+          "max": 21,
+          "label": "moderate"
+        },
+        {
+          "min": 22,
+          "max": 29,
+          "label": "high"
+        },
+        {
+          "min": 30,
+          "max": 50,
+          "label": "very_high"
+        }
+      ],
+      "screening": null,
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "copyrighted",
+        "note": "Copyright Ronald C. Kessler; see owner page for conditions.",
+        "url": "https://www.hcp.med.harvard.edu/ncs/k6_scales.php"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://www.hcp.med.harvard.edu/ncs/k6_scales.php"
+      ],
+      "reference": "Bands: Australian Bureau of Statistics, National Health Survey Users' Guide 2017-18."
+    },
+    {
+      "id": "audit",
+      "name": "AUDIT",
+      "full_name": "Alcohol Use Disorders Identification Test",
+      "construct": "hazardous and harmful alcohol use",
+      "items": 10,
+      "score": {
+        "min": 0,
+        "max": 40,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 7,
+          "label": "zone_1"
+        },
+        {
+          "min": 8,
+          "max": 15,
+          "label": "zone_2"
+        },
+        {
+          "min": 16,
+          "max": 19,
+          "label": "zone_3"
+        },
+        {
+          "min": 20,
+          "max": 40,
+          "label": "zone_4"
+        }
+      ],
+      "screening": "total >= 8",
+      "codes": {
+        "loinc_total": "75624-7",
+        "loinc_panel": "72110-0"
+      },
+      "licence": {
+        "status": "free_non_commercial",
+        "note": "WHO: may be freely reviewed, reproduced and translated; not for sale.",
+        "url": "https://www.paho.org/sites/default/files/Auditmanual_ENG.pdf"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://loinc.org/75624-7",
+        "https://www.paho.org/sites/default/files/Auditmanual_ENG.pdf"
+      ],
+      "reference": "Babor TF et al. AUDIT: Guidelines for Use in Primary Care, 2nd ed. WHO 2001."
+    },
+    {
+      "id": "phq-15",
+      "name": "PHQ-15",
+      "full_name": "Patient Health Questionnaire-15",
+      "construct": "somatic symptom severity",
+      "items": 15,
+      "score": {
+        "min": 0,
+        "max": 30,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 4,
+          "label": "minimal"
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "label": "low"
+        },
+        {
+          "min": 10,
+          "max": 14,
+          "label": "medium"
+        },
+        {
+          "min": 15,
+          "max": 30,
+          "label": "high"
+        }
+      ],
+      "screening": null,
+      "codes": {
+        "loinc_total": "70273-8",
+        "loinc_panel": "69728-4"
+      },
+      "licence": {
+        "status": "free",
+        "note": "Copyright Pfizer Inc.; no permission required.",
+        "url": "https://loinc.org/70273-8"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://loinc.org/70273-8"
+      ],
+      "reference": "Kroenke K, Spitzer RL, Williams JB. Psychosom Med 2002. doi:10.1097/00006842-200203000-00008"
+    },
+    {
+      "id": "epds",
+      "name": "EPDS",
+      "full_name": "Edinburgh Postnatal Depression Scale",
+      "construct": "perinatal depression",
+      "items": 10,
+      "score": {
+        "min": 0,
+        "max": 30,
+        "direction": "higher_is_worse"
+      },
+      "bands": null,
+      "screening": "total >= 13; any positive answer on item 10 (self-harm) needs immediate follow-up",
+      "codes": {
+        "loinc_total": "99046-5",
+        "loinc_panel": "71354-5"
+      },
+      "licence": {
+        "status": "copyrighted_free_individual_use",
+        "note": "Royal College of Psychiatrists; may be copied in full by individual clinicians and researchers with citation; permission needed to republish.",
+        "url": "https://loinc.org/71354-5"
+      },
+      "ukrainian": {
+        "version": true,
+        "validation": "Chrzan-Dętkoś M, Liakea I, Murawska N, et al. Validation of the EPDS in perinatal women under war conditions in Ukraine. Clínica y Salud 2026;37:e260717. doi:10.5093/clh2026a6",
+        "note": "No diagnostic cut-off derived for the Ukrainian version.",
+        "urls": [
+          "https://journals.copmadrid.org/clysa/art/clh2026a6"
+        ]
+      },
+      "sources": [
+        "https://loinc.org/71354-5",
+        "https://cdn.loinc.org/99046-5"
+      ],
+      "reference": "Cox JL, Holden JM, Sagovsky R. Br J Psychiatry 1987;150:782-786."
+    },
+    {
+      "id": "dass-21",
+      "name": "DASS-21",
+      "full_name": "Depression Anxiety Stress Scales - 21 items",
+      "construct": "depression, anxiety and stress",
+      "items": 21,
+      "score": null,
+      "subscales": [
+        {
+          "name": "depression",
+          "min": 0,
+          "max": 42,
+          "bands": [
+            {
+              "min": 0,
+              "max": 9,
+              "label": "normal"
+            },
+            {
+              "min": 10,
+              "max": 13,
+              "label": "mild"
+            },
+            {
+              "min": 14,
+              "max": 20,
+              "label": "moderate"
+            },
+            {
+              "min": 21,
+              "max": 27,
+              "label": "severe"
+            },
+            {
+              "min": 28,
+              "max": 42,
+              "label": "extremely_severe"
+            }
+          ]
+        },
+        {
+          "name": "anxiety",
+          "min": 0,
+          "max": 42,
+          "bands": [
+            {
+              "min": 0,
+              "max": 7,
+              "label": "normal"
+            },
+            {
+              "min": 8,
+              "max": 9,
+              "label": "mild"
+            },
+            {
+              "min": 10,
+              "max": 14,
+              "label": "moderate"
+            },
+            {
+              "min": 15,
+              "max": 19,
+              "label": "severe"
+            },
+            {
+              "min": 20,
+              "max": 42,
+              "label": "extremely_severe"
+            }
+          ]
+        },
+        {
+          "name": "stress",
+          "min": 0,
+          "max": 42,
+          "bands": [
+            {
+              "min": 0,
+              "max": 14,
+              "label": "normal"
+            },
+            {
+              "min": 15,
+              "max": 18,
+              "label": "mild"
+            },
+            {
+              "min": 19,
+              "max": 25,
+              "label": "moderate"
+            },
+            {
+              "min": 26,
+              "max": 33,
+              "label": "severe"
+            },
+            {
+              "min": 34,
+              "max": 42,
+              "label": "extremely_severe"
+            }
+          ]
+        }
+      ],
+      "scoring_note": "Subscale sums multiplied by 2; no standard total score.",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "public_domain",
+        "note": "Public domain; may not be sold; see FAQ for restrictions on open websites.",
+        "url": "https://dass.psy.unsw.edu.au/DASSFAQ.htm"
+      },
+      "ukrainian": {
+        "version": true,
+        "validation": null,
+        "note": "Ukrainian translation (Haletska, Klimanska, Perun) published on the official DASS site.",
+        "urls": [
+          "https://dass.psy.unsw.edu.au/Ukranian/Ukrainian.htm"
+        ]
+      },
+      "sources": [
+        "https://dass.psy.unsw.edu.au/DASSFAQ.htm"
+      ],
+      "reference": "Lovibond SH, Lovibond PF. Manual for the DASS, 2nd ed., 1995."
+    },
+    {
+      "id": "core-10",
+      "name": "CORE-10",
+      "full_name": "Clinical Outcomes in Routine Evaluation - 10",
+      "construct": "psychological distress (therapy outcome)",
+      "items": 10,
+      "score": {
+        "min": 0,
+        "max": 40,
+        "direction": "higher_is_worse",
+        "note": "clinical score = mean item score x 10"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 5,
+          "label": "healthy"
+        },
+        {
+          "min": 6,
+          "max": 10,
+          "label": "low_level"
+        },
+        {
+          "min": 11,
+          "max": 14,
+          "label": "mild"
+        },
+        {
+          "min": 15,
+          "max": 19,
+          "label": "moderate"
+        },
+        {
+          "min": 20,
+          "max": 24,
+          "label": "moderate_to_severe"
+        },
+        {
+          "min": 25,
+          "max": 40,
+          "label": "severe"
+        }
+      ],
+      "screening": "clinical cut-off >= 11",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "free_conditions",
+        "note": "CORE System Trust; CC BY-NC-ND 4.0; copy unchanged, not for profit.",
+        "url": "https://corc.uk.net/outcome-experience-measures/core-measurement-tools-core-10/"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://corc.uk.net/outcome-experience-measures/core-measurement-tools-core-10/"
+      ],
+      "reference": "Barkham M et al. Counselling and Psychotherapy Research 2013."
+    },
+    {
+      "id": "c-ssrs-screener",
+      "name": "C-SSRS Screener",
+      "full_name": "Columbia-Suicide Severity Rating Scale, screener",
+      "construct": "suicidal ideation and behaviour",
+      "items": 6,
+      "score": null,
+      "scoring_note": "No total score; answers triage to risk levels.",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": "93373-9",
+        "loinc_risk_level": "93374-7"
+      },
+      "licence": {
+        "status": "free_conditions",
+        "note": "Free of charge, with free training, for community and healthcare settings and for federally funded or nonprofit research; no special permission is needed to use it in such a setting or to embed it in an electronic health record. A licensing agreement is required for use in clinical trials (issued per protocol). Copyright: Research Foundation for Mental Hygiene, Inc. (checked 2026-11-19).",
+        "url": "https://cssrs.columbia.edu/about-the-scale/"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://loinc.org/93373-9",
+        "https://cssrs.columbia.edu/about-the-scale/",
+        "https://cssrs.columbia.edu/the-columbia-scale-c-ssrs/cssrs-for-communities-and-healthcare/",
+        "https://cssrs.columbia.edu/pharmaceutical-funded-research/"
+      ],
+      "reference": "Posner K et al. Am J Psychiatry 2011."
+    },
+    {
+      "id": "sdq",
+      "name": "SDQ",
+      "full_name": "Strengths and Difficulties Questionnaire (4-17)",
+      "construct": "child and adolescent emotional and behavioural difficulties",
+      "items": 25,
+      "score": {
+        "min": 0,
+        "max": 40,
+        "direction": "higher_is_worse",
+        "note": "total difficulties excludes the prosocial scale; bands differ by informant (parent, teacher, self)"
+      },
+      "bands": null,
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "copyrighted",
+        "note": "youthinmind; paper copies free for non-profit use; no electronic versions, translations or modifications without authorisation.",
+        "url": "https://www.sdqinfo.org/"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://www.sdqinfo.org/"
+      ],
+      "reference": "Goodman R. 1997."
+    },
+    {
+      "id": "bdi-ii",
+      "name": "BDI-II",
+      "full_name": "Beck Depression Inventory-II",
+      "construct": "depression severity",
+      "items": 21,
+      "score": {
+        "min": 0,
+        "max": 63,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 13,
+          "label": "minimal"
+        },
+        {
+          "min": 14,
+          "max": 19,
+          "label": "mild"
+        },
+        {
+          "min": 20,
+          "max": 28,
+          "label": "moderate"
+        },
+        {
+          "min": 29,
+          "max": 63,
+          "label": "severe"
+        }
+      ],
+      "codes": {
+        "loinc_total": "89209-1",
+        "loinc_panel": "89210-9"
+      },
+      "licence": {
+        "status": "proprietary",
+        "note": "Pearson; purchase and qualification required.",
+        "url": "https://www.pearsonassessments.com/store/usassessments/en/Store/Professional-Assessments/Behavior/Beck-Depression-Inventory-II/p/100000159.html"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://loinc.org/89209-1"
+      ],
+      "reference": "Beck AT, Steer RA, Brown GK. Manual for the BDI-II, 1996.",
+      "screening": "Any positive answer on item 9 (thoughts of death or self-harm) needs follow-up, whatever the total"
+    },
+    {
+      "id": "hads",
+      "name": "HADS",
+      "full_name": "Hospital Anxiety and Depression Scale",
+      "construct": "anxiety and depression",
+      "items": 14,
+      "score": null,
+      "subscales": [
+        {
+          "name": "anxiety",
+          "min": 0,
+          "max": 21,
+          "bands": [
+            {
+              "min": 0,
+              "max": 7,
+              "label": "normal"
+            },
+            {
+              "min": 8,
+              "max": 10,
+              "label": "borderline"
+            },
+            {
+              "min": 11,
+              "max": 21,
+              "label": "abnormal"
+            }
+          ]
+        },
+        {
+          "name": "depression",
+          "min": 0,
+          "max": 21,
+          "bands": [
+            {
+              "min": 0,
+              "max": 7,
+              "label": "normal"
+            },
+            {
+              "min": 8,
+              "max": 10,
+              "label": "borderline"
+            },
+            {
+              "min": 11,
+              "max": 21,
+              "label": "abnormal"
+            }
+          ]
+        }
+      ],
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "licence_required",
+        "note": "All rights reserved to GL Assessment, UK ('Do not use without permission'). Permission: GL for licensees in the United Kingdom, Ireland and the Channel Islands; elsewhere the Mapi Research Trust (ePROVIDE). Fees not stated on the pages read (checked 2026-11-19).",
+        "url": "https://eprovide.mapi-trust.org"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://doi.org/10.1186/1477-7525-1-29",
+    "https://www.millisecond.com/library/v7/hads/hads.manual",
+        "https://www.gl-assessment.co.uk/press-office/press-releases/mapi-research-trust-partners-with-gl-education-to-enhance-clinical-outcome-assessment-resources-for-clinicians-and-researchers/",
+        "https://www.gl-education.com/products/hospital-anxiety-depression-scale/"
+      ],
+      "reference": "Zigmond AS, Snaith RP. Acta Psychiatr Scand 1983;67:361-370.",
+      "scoring_note": "Subscale bands confirmed on 2026-11-19 against Snaith RP. The Hospital Anxiety And Depression Scale. Health and Quality of Life Outcomes 2003;1:29 (by the scale's co-author, summarising the 1983 study): for either subscale 0-7 is the normal range, 8-10 is 'just suggestive' of the mood disorder and 11 or higher indicates its probable presence ('caseness'). The labels 'borderline' and 'abnormal' are the customary names of the two upper ranges, not wording from that paper. The same paper says the publisher now issues the scale with four ranges (normal, mild, moderate, severe) and gives no scores for them; those ranges are not registered. Zigmond & Snaith 1983 itself and the publisher's manual were not read. The paper stresses that the scale is for screening only."
+    },
+    {
+      "id": "itq",
+      "name": "ITQ",
+      "full_name": "International Trauma Questionnaire",
+      "construct": "ICD-11 PTSD and complex PTSD (CPTSD)",
+      "items": 18,
+      "score": null,
+      "subscales": [
+        {
+          "name": "ptsd",
+          "items": 6,
+          "min": 0,
+          "max": 24
+        },
+        {
+          "name": "dso",
+          "items": 6,
+          "min": 0,
+          "max": 24
+        },
+        {
+          "name": "ptsd_functional_impairment",
+          "items": 3,
+          "min": 0,
+          "max": 12
+        },
+        {
+          "name": "dso_functional_impairment",
+          "items": 3,
+          "min": 0,
+          "max": 12
+        }
+      ],
+      "bands": null,
+      "screening": "Diagnostic algorithm, not a cut-off: PTSD = one of two items >= 2 in each of re-experiencing, avoidance and sense of threat, plus one PTSD functional impairment item >= 2; CPTSD = PTSD criteria plus one of two items >= 2 in each of affective dysregulation, negative self-concept and disturbed relationships, plus one DSO impairment item >= 2. PTSD and CPTSD are mutually exclusive.",
+      "scoring_note": "No single total: the range 0-24 applies to the PTSD score and to the DSO score separately (see subscales); a combined 0-48 sum is used in some research. Response scale 0 (not at all) to 4 (extremely). One secondary scoring sheet read for this entry was summarised as using > 2; the scoring sheet published by NovoPsych states 'two or more'; check the authors' current scoring instructions before use.",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "free",
+        "note": "Stated to be freely available in the public domain.",
+        "url": "https://www.chathamsafetynet.org/wp-content/uploads/2020/09/ITQ-Instrument-and-scoring-2019.pdf"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://orca.cardiff.ac.uk/id/eprint/115201/",
+        "https://www.chathamsafetynet.org/wp-content/uploads/2020/09/ITQ-Instrument-and-scoring-2019.pdf",
+        "https://novopsych.com/wp-content/uploads/2021/10/Complex-PTSD-trauma-ITQ-scoring-.pdf"
+      ],
+      "reference": "Cloitre M, Shevlin M, Brewin CR, Bisson JI, Roberts NP, Maercker A, Karatzias T, Hyland P. The International Trauma Questionnaire: development of a self-report measure of ICD-11 PTSD and complex PTSD. Acta Psychiatr Scand 2018;138(6):536-546. doi:10.1111/acps.12956"
+    },
+    {
+      "id": "wai-sr",
+      "name": "WAI-SR",
+      "full_name": "Working Alliance Inventory - Short Revised (client form)",
+      "construct": "therapeutic alliance (goal, task, bond)",
+      "items": 12,
+      "score": {
+        "min": 12,
+        "max": 60,
+        "direction": "higher_is_better",
+        "note": "Range derived from 12 items on a 1-5 scale; the source read states items, scale and subscales but not the total range."
+      },
+      "subscales": [
+        {
+          "name": "goal",
+          "items": 4
+        },
+        {
+          "name": "task",
+          "items": 4
+        },
+        {
+          "name": "bond",
+          "items": 4
+        }
+      ],
+      "bands": null,
+      "screening": null,
+      "scoring_note": "Response scale 1 (rarely or never) to 5 (always). Four items per subscale, as reported by Serralta et al., Trends Psychiatry Psychother 2020;42(3):256-261, doi:10.1590/2237-6089-2019-0099, for Hatcher RL, Gillaspy JA. Psychother Res 2006;16:12-25 (the 2006 paper itself was not read; checked 2026-11-19).",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": null,
+        "note": "Not verified. The Working Alliance Inventory has a copyright holder whose authorisation adaptations cite; terms of use for the WAI-SR were not found.",
+        "url": null
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://core.ac.uk/download/519036243.pdf",
+        "https://core.ac.uk/download/388594314.pdf"
+      ],
+      "reference": "Hatcher RL, Gillaspy JA. Development and validation of a revised short version of the Working Alliance Inventory. Psychotherapy Research 2006;16(1):12-25. doi:10.1080/10503300500352500"
+    },
+    {
+      "id": "srs",
+      "name": "SRS",
+      "full_name": "Session Rating Scale (version 3.0)",
+      "construct": "session alliance (relationship, goals and topics, approach or method, overall)",
+      "items": 4,
+      "score": {
+        "min": 0,
+        "max": 40,
+        "direction": "higher_is_better",
+        "note": "Four 10 cm visual analogue scales, each measured to the nearest centimetre and summed."
+      },
+      "bands": null,
+      "screening": "Advice, not a diagnostic threshold: a total below 36, or any scale below 9, may indicate a concern to discuss with the client.",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "licensed",
+        "note": "Licensed by Scott D. Miller and ICCE; electronic use in health or social care systems may require a licence (in England via NHS Digital).",
+        "url": "https://corc.uk.net/outcome-experience-measures/session-rating-scale-srs/"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://corc.uk.net/outcome-experience-measures/session-rating-scale-srs/"
+      ],
+      "reference": "Miller SD, Duncan BL, Johnson LD. The Session Rating Scale 3.0 (2000/2002); Duncan BL et al. The Session Rating Scale: preliminary psychometric properties of a 'working' alliance measure. Journal of Brief Therapy 2003."
+    },
+    {
+      "id": "ors",
+      "name": "ORS",
+      "full_name": "Outcome Rating Scale",
+      "construct": "global distress / functioning (individual, interpersonal, social role, overall)",
+      "items": 4,
+      "score": {
+        "min": 0,
+        "max": 40,
+        "direction": "higher_is_better",
+        "note": "Four 10 cm visual analogue scales; range derived from the scale format. Mean totals in the validation study: 28.0 non-clinical, 19.6 clinical."
+      },
+      "bands": null,
+      "screening": null,
+      "scoring_note": "The validation paper (Miller SD, Duncan BL, Brown J, Sparks JA, Claud DA. J Brief Therapy 2003;2(2):91-100) states no clinical cut-off and no total range (checked 2026-11-19). A cut-off of 25 for adults is reported by DeSantis et al., Prim Health Care Res Dev 2017;18(2):188-193, doi:10.1017/S1463423616000311, with reference to Duncan 2014; it is a secondary report and is not registered as a threshold.",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "licensed",
+        "note": "The scale as printed in Miller et al. 2003 is marked 'Licensed for personal use only'; other use needs a licence from the developers (terms not verified).",
+        "url": null
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://youthcoalition.net/wp-content/uploads/2022/06/ORS.pdf",
+        "https://www.slideshare.net/slideshow/outcome-rating-scale-ors/13610382",
+        "https://www.cambridge.org/core/product/C52F0BD158420A635F70A26241416AAB/core-reader"
+      ],
+      "reference": "Miller SD, Duncan BL, Brown J, Sparks JA, Claud DA. The Outcome Rating Scale: a preliminary study of the reliability, validity, and feasibility of a brief visual analog measure. Journal of Brief Therapy 2003;2(2):91-100."
+    },
+    {
+      "id": "core-om",
+      "name": "CORE-OM",
+      "full_name": "Clinical Outcomes in Routine Evaluation - Outcome Measure",
+      "construct": "psychological distress (wellbeing, problems, functioning, risk)",
+      "items": 34,
+      "score": {
+        "min": 0,
+        "max": 40,
+        "direction": "higher_is_worse",
+        "note": "Clinical score = mean item score (0-4) x 10. Totals 0-136 are sometimes reported but are not recommended by the CORE team."
+      },
+      "subscales": [
+        {
+          "name": "wellbeing",
+          "items": 4
+        },
+        {
+          "name": "problems",
+          "items": 12
+        },
+        {
+          "name": "functioning",
+          "items": 12
+        },
+        {
+          "name": "risk",
+          "items": 6
+        }
+      ],
+      "bands": null,
+      "screening": "Clinical cut-off 10 on the 0-40 clinical score (Connell et al. 2007: calculated 9.9, rounding to 10 recommended)",
+      "scoring_note": "Prorate up to 10% missing items (not for wellbeing or risk). Cut-off source: Connell J, Barkham M, Stiles WB, Twigg E, Singleton N, Evans O, Miles JNV. Br J Psychiatry 2007;190(1):69-74, doi:10.1192/bjp.bp.105.017657 (abstract checked 2026-11-19; sex-specific values not registered).",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": "free_conditions",
+        "note": "CORE System Trust; licence stated on the measure (Creative Commons; exact variant inconsistent on the source page).",
+        "url": "https://www.coresystemtrust.org.uk/?p=2126"
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://www.coresystemtrust.org.uk/?p=2126",
+        "https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/distribution-of-coreom-scores-in-a-general-population-clinicalcutoff-points-and-comparison-with-the-cisr/D230B70F19BF3E2A62128CDD36728A5A"
+      ],
+      "reference": "Evans C, Connell J, Barkham M, et al. Towards a standardised brief outcome measure: psychometric properties and utility of the CORE-OM. Br J Psychiatry 2002;180:51-60."
+    },
+    {
+      "id": "phq-a",
+      "name": "PHQ-A",
+      "full_name": "Patient Health Questionnaire for Adolescents (PHQ-9 modified for adolescents)",
+      "construct": "depression severity in adolescents (11-17)",
+      "items": 9,
+      "score": {
+        "min": 0,
+        "max": 27,
+        "direction": "higher_is_worse"
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 4,
+          "label": "minimal"
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "label": "mild"
+        },
+        {
+          "min": 10,
+          "max": 14,
+          "label": "moderate"
+        },
+        {
+          "min": 15,
+          "max": 19,
+          "label": "moderately_severe"
+        },
+        {
+          "min": 20,
+          "max": 27,
+          "label": "severe"
+        }
+      ],
+      "screening": "Any positive answer on item 9 (thoughts of death or self-harm) needs follow-up, whatever the total",
+      "scoring_note": "Items scored 0-3. NIMH distributes the form as 'PHQ-9 modified for adolescents (PHQ-A)' and cites Johnson JG, Harris ES, Spitzer RL, Williams JB. J Adolesc Health 2002;30(3):196-204, doi:10.1016/s1054-139x(01)00333-0. How its wording differs from the PHQ-9, and the item count of the versions in circulation, were not verified for this registry (checked 2026-11-19): state the version used.",
+      "codes": {
+        "loinc_total": null,
+        "loinc_panel": null
+      },
+      "licence": {
+        "status": null,
+        "note": "Not verified.",
+        "url": null
+      },
+      "ukrainian": null,
+      "sources": [
+        "https://help.blueprint.ai/en/articles/3273473-patient-health-questionnaire-for-adolescents-phq-a",
+        "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/phq-9-modified-for-adolescents-phq-a"
+      ],
+      "reference": "Johnson JG, Harris ES, Spitzer RL, Williams JBW. The Patient Health Questionnaire for Adolescents: validation of an instrument for the assessment of mental disorders among adolescent primary care patients. J Adolesc Health 2002;30(3):196-204. doi:10.1016/S1054-139X(01)00333-0"
+    }
+  ]
+}

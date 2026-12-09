@@ -1,0 +1,3033 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/casegraph.schema.json",
+  "title": "CaseGraph Format (CGF) 1.0 — document",
+  "description": "CaseGraph Format (CGF) 1.0: an open format for describing and exchanging psychological and psychotherapeutic case descriptions as typed graphs, between people, institutions and software, including AI systems.",
+  "type": "object",
+  "required": [
+    "cgf_version",
+    "id",
+    "meta",
+    "case",
+    "graph"
+  ],
+  "unevaluatedProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "cgf_version": {
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)$",
+      "description": "Format version this document claims, MAJOR.MINOR."
+    },
+    "id": {
+      "$ref": "#/$defs/DocumentId"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ProfileRef"
+      },
+      "description": "Extension profiles whose semantics this document uses. Core is always implied."
+    },
+    "case": {
+      "$ref": "#/$defs/Case"
+    },
+    "graph": {
+      "$ref": "#/$defs/Graph"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Fact"
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Session"
+      }
+    },
+    "extensions": {
+      "$ref": "#/$defs/Extensions"
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Assessment"
+      },
+      "description": "Results of standardised assessments (questionnaires, rating scales, tests). See spec/05 §3."
+    }
+  },
+  "$defs": {
+    "DocumentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Globally unique case id. A URN (urn:uuid:…) or an absolute URI is RECOMMENDED."
+    },
+    "ElementId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,63}$",
+      "description": "Document-local id of a node, edge, fact or session. Unique across nodes, edges and facts of one document."
+    },
+    "PartialDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "description": "ISO 8601 year, year-month or full date."
+    },
+    "Score100": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "Unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "LongText": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "ShortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "Slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_]*)?$",
+      "maxLength": 64
+    },
+    "Tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_:-]{0,47}$"
+      }
+    },
+    "ProfileRef": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "Extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      },
+      "description": "Extension data keyed by namespace. Registered namespaces: cbt, cpt, jungian, systemic. Others MUST use a reverse-DNS style or x- prefix."
+    },
+    "Meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "role",
+        "data_origin",
+        "language"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "summary": {
+          "$ref": "#/$defs/LongText"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+          "description": "BCP 47 tag of the natural-language content."
+        },
+        "role": {
+          "enum": [
+            "case",
+            "formulation",
+            "snapshot",
+            "template"
+          ]
+        },
+        "data_origin": {
+          "enum": [
+            "fictional",
+            "composite",
+            "deidentified",
+            "real"
+          ]
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "modified": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/ShortText"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "clinician",
+                  "researcher",
+                  "clinical_reviewer",
+                  "ai",
+                  "tool"
+                ]
+              },
+              "affiliation": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "identifier": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "SPDX identifier or URI."
+        },
+        "tags": {
+          "$ref": "#/$defs/Tags"
+        },
+        "content_warnings": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "contains_phi": {
+              "type": "boolean"
+            },
+            "deidentification_method": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "consent_reference": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        },
+        "base": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/DocumentId"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "description": "For role formulation or snapshot: the case document this one is derived from or aligned to."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "textbook",
+                  "article",
+                  "clinical_experience",
+                  "transcript",
+                  "free_text",
+                  "llm_prompt",
+                  "other"
+                ]
+              },
+              "citation": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "uri": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        "purpose": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "clinical_record",
+              "handover",
+              "consultation",
+              "teaching",
+              "research",
+              "publication",
+              "other"
+            ]
+          },
+          "description": "What the description was written for."
+        },
+        "security": {
+          "$ref": "#/$defs/Security",
+          "description": "Document-level labels; defaults for elements without their own."
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "final",
+            "amended",
+            "entered_in_error"
+          ],
+          "description": "Status of this revision of the description."
+        },
+        "integrity": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "digest"
+          ],
+          "additionalProperties": false,
+          "description": "Digest of the document for change detection (spec/08 §7).",
+          "properties": {
+            "algorithm": {
+              "const": "sha-256"
+            },
+            "canonicalization": {
+              "const": "rfc8785"
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "signatures": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Detached JWS signatures over meta.integrity.digest (spec/08 §7a). Excluded from the digest.",
+          "items": {
+            "type": "object",
+            "required": [
+              "alg",
+              "kid",
+              "signer",
+              "jws"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "alg": {
+                "enum": [
+                  "EdDSA",
+                  "ES256"
+                ]
+              },
+              "kid": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "Key identifier; how a recipient obtains the public key is outside CGF."
+              },
+              "signer": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Identifier of the signer; for authority it MUST equal a meta.authors[].identifier."
+              },
+              "signed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "jws": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$",
+                "description": "JWS compact serialization with detached payload (RFC 7515 Appendix F): protected header '..' signature."
+              }
+            }
+          }
+        }
+      }
+    },
+    "Case": {
+      "type": "object",
+      "required": [
+        "clients"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "clients": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Ids of person nodes who are the client(s). The first is the primary client."
+        },
+        "setting": {
+          "enum": [
+            "individual",
+            "couple",
+            "family",
+            "group"
+          ]
+        },
+        "presenting_summary": {
+          "$ref": "#/$defs/LongText"
+        },
+        "treatment_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "modality": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "methods": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/Slug"
+              }
+            },
+            "setting_note": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "status": {
+              "enum": [
+                "assessment",
+                "ongoing",
+                "completed",
+                "interrupted",
+                "referred",
+                "not_started"
+              ]
+            },
+            "start": {
+              "$ref": "#/$defs/PartialDate"
+            },
+            "end": {
+              "$ref": "#/$defs/PartialDate"
+            },
+            "frequency": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "provider": {
+              "enum": [
+                "private_practice",
+                "outpatient_clinic",
+                "inpatient",
+                "school",
+                "university_clinic",
+                "community_service",
+                "online_service",
+                "research_setting",
+                "other"
+              ]
+            }
+          }
+        },
+        "referral": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "self",
+                "family",
+                "physician",
+                "psychiatrist",
+                "school",
+                "employer",
+                "court",
+                "social_services",
+                "other"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/LongText"
+            },
+            "mandated": {
+              "type": "boolean"
+            }
+          }
+        },
+        "summary_security": {
+          "$ref": "#/$defs/Security",
+          "description": "Labels for the case-level free text: presenting_summary, referral.reason, treatment_context.setting_note (spec/04 §3)."
+        }
+      }
+    },
+    "Graph": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Edge"
+          }
+        }
+      }
+    },
+    "Epistemic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "established",
+            "reported",
+            "hypothesized",
+            "confirmed",
+            "refuted"
+          ],
+          "description": "Default depends on document role and data origin (spec/01 §5). REQUIRED on every node, edge and fact of a real, deidentified or composite case (CGF-E126)."
+        },
+        "confidence": {
+          "$ref": "#/$defs/Unit",
+          "description": "Subjective probability (0..1) that the statement is true, as judged by asserted_by; not calibrated. Anchors in spec/01 §6."
+        },
+        "source": {
+          "enum": [
+            "author",
+            "client_report",
+            "third_party_report",
+            "record",
+            "observation",
+            "assessment",
+            "inference",
+            "ai_generated"
+          ]
+        },
+        "asserted_by": {
+          "enum": [
+            "author",
+            "client",
+            "clinician",
+            "third_party",
+            "researcher",
+            "ai",
+            "system"
+          ]
+        },
+        "actor_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "asserted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "established_in": {
+          "$ref": "#/$defs/ElementId",
+          "description": "Session in which the element was confirmed or established."
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "Disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the client knows and has told, and who in the client's world knows (spec/04 §1-2).",
+      "properties": {
+        "client_awareness": {
+          "enum": [
+            "aware",
+            "partial",
+            "avoided",
+            "unaware"
+          ],
+          "description": "The client's own awareness of the element. Default: aware."
+        },
+        "status": {
+          "enum": [
+            "disclosed",
+            "not_disclosed",
+            "withheld",
+            "unknown"
+          ],
+          "description": "Whether the client has told the clinician. Default: unknown."
+        },
+        "disclosed_in": {
+          "$ref": "#/$defs/ElementId",
+          "description": "Session in which the client first disclosed it."
+        },
+        "known_by": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Persons in the case who know about it."
+        },
+        "hidden_from": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Persons in the case from whom it is kept secret."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "Temporal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Free text, e.g. “in childhood”, “last spring”."
+        },
+        "start": {
+          "$ref": "#/$defs/PartialDate"
+        },
+        "end": {
+          "$ref": "#/$defs/PartialDate"
+        },
+        "age_start": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 130
+        },
+        "age_end": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 130
+        },
+        "period": {
+          "enum": [
+            "prenatal",
+            "infancy",
+            "early_childhood",
+            "middle_childhood",
+            "adolescence",
+            "young_adulthood",
+            "adulthood",
+            "late_adulthood",
+            "recent",
+            "ongoing"
+          ]
+        },
+        "ongoing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Code": {
+      "type": "object",
+      "required": [
+        "system",
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Short name (icd-11, icd-10, dsm-5-tr, snomed-ct, loinc, hpo) or code-system URI."
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "display": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "Alignment": {
+      "type": "object",
+      "required": [
+        "element"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/DocumentId"
+        },
+        "element": {
+          "$ref": "#/$defs/ElementId"
+        }
+      },
+      "description": "Declares that this element corresponds to an element of another document, normally the base case (spec/12)."
+    },
+    "ElementBase": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ElementId"
+        },
+        "description": {
+          "$ref": "#/$defs/LongText"
+        },
+        "epistemic": {
+          "$ref": "#/$defs/Epistemic"
+        },
+        "disclosure": {
+          "$ref": "#/$defs/Disclosure"
+        },
+        "temporal": {
+          "$ref": "#/$defs/Temporal"
+        },
+        "tags": {
+          "$ref": "#/$defs/Tags"
+        },
+        "aligns_with": {
+          "$ref": "#/$defs/Alignment"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
+        }
+      }
+    },
+    "NodeBase": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ElementBase"
+        }
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Code"
+          }
+        },
+        "formulation_role": {
+          "$ref": "#/$defs/FormulationRole"
+        }
+      }
+    },
+    "Node": {
+      "discriminator": {
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PersonNode"
+        },
+        {
+          "$ref": "#/$defs/GroupNode"
+        },
+        {
+          "$ref": "#/$defs/EventNode"
+        },
+        {
+          "$ref": "#/$defs/SymptomNode"
+        },
+        {
+          "$ref": "#/$defs/BeliefNode"
+        },
+        {
+          "$ref": "#/$defs/EmotionNode"
+        },
+        {
+          "$ref": "#/$defs/BehaviorNode"
+        },
+        {
+          "$ref": "#/$defs/ResourceNode"
+        },
+        {
+          "$ref": "#/$defs/BarrierNode"
+        },
+        {
+          "$ref": "#/$defs/RiskNode"
+        },
+        {
+          "$ref": "#/$defs/DiagnosisNode"
+        },
+        {
+          "$ref": "#/$defs/RequestNode"
+        },
+        {
+          "$ref": "#/$defs/GoalNode"
+        },
+        {
+          "$ref": "#/$defs/InterventionNode"
+        },
+        {
+          "$ref": "#/$defs/HomeworkNode"
+        },
+        {
+          "$ref": "#/$defs/FormulationNode"
+        },
+        {
+          "$ref": "#/$defs/FunctioningNode"
+        },
+        {
+          "$ref": "#/$defs/HealthConditionNode"
+        },
+        {
+          "$ref": "#/$defs/ContextNode"
+        },
+        {
+          "$ref": "#/$defs/ProcessNode"
+        }
+      ]
+    },
+    "PersonNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "identity"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "person"
+        },
+        "identity": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/ShortText"
+            },
+            "surname": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            },
+            "pronouns": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        "demographics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "age": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 130
+            },
+            "birth_year": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2200
+            },
+            "gender": {
+              "enum": [
+                "male",
+                "female",
+                "nonbinary",
+                "other",
+                "unspecified"
+              ]
+            },
+            "ethnicity": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "occupation": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "education": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "marital_status": {
+              "enum": [
+                "single",
+                "partnered",
+                "married",
+                "separated",
+                "divorced",
+                "widowed",
+                "unspecified"
+              ]
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        },
+        "is_client": {
+          "type": "boolean"
+        },
+        "relation_to_client": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "enum": [
+            "living",
+            "deceased",
+            "unknown"
+          ]
+        },
+        "clinical_markers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "clinical_presentation": {
+          "$ref": "#/$defs/ClinicalPresentation"
+        }
+      }
+    },
+    "GroupNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "group"
+        },
+        "kind": {
+          "enum": [
+            "family",
+            "household",
+            "work",
+            "friends",
+            "study",
+            "community",
+            "faith",
+            "online",
+            "healthcare",
+            "legal",
+            "peer",
+            "other"
+          ]
+        }
+      }
+    },
+    "EventNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "event"
+        },
+        "kind": {
+          "enum": [
+            "trauma",
+            "trigger",
+            "loss",
+            "conflict",
+            "transition",
+            "milestone",
+            "illness",
+            "developmental",
+            "treatment_history",
+            "other"
+          ]
+        },
+        "impact": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "severe"
+          ]
+        },
+        "trauma_type": {
+          "enum": [
+            "interpersonal_violence",
+            "sexual_violence",
+            "childhood_adversity",
+            "combat",
+            "war_exposure",
+            "accident",
+            "disaster",
+            "medical",
+            "bereavement",
+            "other"
+          ]
+        }
+      }
+    },
+    "SymptomNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "domain"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "symptom"
+        },
+        "domain": {
+          "enum": [
+            "affective",
+            "cognitive",
+            "somatic",
+            "behavioral",
+            "interpersonal",
+            "perceptual",
+            "sleep",
+            "appetite",
+            "other"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "mild",
+            "moderate",
+            "severe"
+          ]
+        },
+        "frequency": {
+          "enum": [
+            "rare",
+            "occasional",
+            "frequent",
+            "constant"
+          ]
+        },
+        "course": {
+          "enum": [
+            "improving",
+            "stable",
+            "worsening",
+            "fluctuating"
+          ]
+        }
+      }
+    },
+    "BeliefNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind",
+        "statement"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "belief"
+        },
+        "kind": {
+          "enum": [
+            "automatic_thought",
+            "intermediate_belief",
+            "core_belief",
+            "other"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "The belief in the client's own words or closest paraphrase."
+        },
+        "conviction": {
+          "$ref": "#/$defs/Score100"
+        },
+        "domain": {
+          "enum": [
+            "self",
+            "others",
+            "world",
+            "future"
+          ]
+        }
+      }
+    },
+    "EmotionNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "emotion"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "emotion"
+        },
+        "emotion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Emotion term; vocabulary in schema/registry.json (open)."
+        },
+        "intensity": {
+          "$ref": "#/$defs/Score100"
+        },
+        "valence": {
+          "enum": [
+            "negative",
+            "positive",
+            "mixed",
+            "neutral"
+          ]
+        }
+      }
+    },
+    "BehaviorNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "behavior"
+        },
+        "kind": {
+          "enum": [
+            "coping",
+            "avoidance",
+            "safety_behavior",
+            "compulsion",
+            "withdrawal",
+            "substance_use",
+            "self_harm",
+            "self_care",
+            "help_seeking",
+            "aggression",
+            "other"
+          ]
+        },
+        "function": {
+          "enum": [
+            "escape",
+            "avoidance",
+            "regulation",
+            "attention",
+            "connection",
+            "control",
+            "other"
+          ]
+        },
+        "adaptiveness": {
+          "enum": [
+            "adaptive",
+            "maladaptive",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "frequency": {
+          "enum": [
+            "rare",
+            "occasional",
+            "frequent",
+            "constant"
+          ]
+        }
+      }
+    },
+    "ResourceNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "resource"
+        },
+        "kind": {
+          "enum": [
+            "personal_strength",
+            "skill",
+            "social_support",
+            "material",
+            "value",
+            "interest",
+            "community",
+            "spiritual",
+            "treatment_motivation",
+            "other"
+          ]
+        }
+      }
+    },
+    "BarrierNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "barrier"
+        },
+        "kind": {
+          "enum": [
+            "ambivalence",
+            "avoidance",
+            "practical",
+            "relational",
+            "stigma",
+            "cognitive",
+            "motivational",
+            "therapy_interfering",
+            "systemic",
+            "other"
+          ]
+        }
+      }
+    },
+    "RiskNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind",
+        "status"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "risk"
+        },
+        "kind": {
+          "enum": [
+            "suicide",
+            "self_harm",
+            "harm_to_others",
+            "harm_from_others",
+            "self_neglect",
+            "substance_use",
+            "psychosis",
+            "acute_crisis",
+            "other"
+          ]
+        },
+        "level": {
+          "enum": [
+            "none",
+            "low",
+            "moderate",
+            "high",
+            "imminent"
+          ],
+          "description": "Clinician's estimate of current concern. Non-predictive; MUST NOT be read as a prediction of outcome (spec/02 risk)."
+        },
+        "status": {
+          "enum": [
+            "active",
+            "historical",
+            "denied",
+            "unknown"
+          ]
+        },
+        "ideation": {
+          "enum": [
+            "none",
+            "passive",
+            "active",
+            "unknown"
+          ]
+        },
+        "intent": {
+          "enum": [
+            "none",
+            "ambivalent",
+            "present",
+            "unknown"
+          ]
+        },
+        "plan": {
+          "enum": [
+            "none",
+            "vague",
+            "specific",
+            "unknown"
+          ]
+        },
+        "access_to_means": {
+          "enum": [
+            "no",
+            "yes",
+            "unknown"
+          ]
+        },
+        "prior_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "risk_formulation": {
+          "$ref": "#/$defs/LongText",
+          "description": "Narrative risk formulation: historic, current changeable, future and protective factors and their interplay."
+        },
+        "safety_plan": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "warning_signs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "coping_strategies": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "social_supports": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "professional_contacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "means_safety": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "agreed_on": {
+              "$ref": "#/$defs/PartialDate"
+            }
+          }
+        },
+        "assessed_on": {
+          "$ref": "#/$defs/PartialDate"
+        }
+      }
+    },
+    "DiagnosisNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "status"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "diagnosis"
+        },
+        "status": {
+          "enum": [
+            "provisional",
+            "working",
+            "confirmed",
+            "ruled_out"
+          ]
+        },
+        "system": {
+          "enum": [
+            "icd-11",
+            "icd-10",
+            "dsm-5-tr",
+            "pdm-2",
+            "other"
+          ]
+        }
+      }
+    },
+    "RequestNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "verbatim"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "request"
+        },
+        "verbatim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "The complaint in the client's own words."
+        },
+        "interpretation": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Clinician's reformulation of the request."
+        },
+        "urgency": {
+          "enum": [
+            "critical",
+            "chronic",
+            "normal"
+          ]
+        }
+      }
+    },
+    "GoalNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "definition",
+        "status"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "goal"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "agreed",
+            "in_progress",
+            "achieved",
+            "abandoned"
+          ]
+        },
+        "progress": {
+          "$ref": "#/$defs/Score100"
+        },
+        "strategy": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "target_date": {
+          "$ref": "#/$defs/PartialDate"
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/ShortText"
+              },
+              "instrument": {
+                "$ref": "#/$defs/Code",
+                "description": "Instrument code whose scores (in assessments[]) measure progress; matched against assessments[].instrument.code."
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "baseline": {
+                "type": "number"
+              },
+              "target": {
+                "type": "number"
+              },
+              "current": {
+                "type": "number"
+              },
+              "registry_id": {
+                "type": "string",
+                "maxLength": 64,
+                "description": "Instrument registry id (schema/instruments.json); matches assessments[].instrument.registry_id."
+              }
+            }
+          }
+        }
+      }
+    },
+    "InterventionNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "technique",
+        "status"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "intervention"
+        },
+        "technique": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "method": {
+          "$ref": "#/$defs/Slug"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "performed",
+            "withheld"
+          ]
+        },
+        "performed_in": {
+          "$ref": "#/$defs/ElementId",
+          "description": "Session id."
+        },
+        "outcome": {
+          "enum": [
+            "helpful",
+            "neutral",
+            "unhelpful",
+            "unknown"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "HomeworkNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "task",
+        "status"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "homework"
+        },
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "status": {
+          "enum": [
+            "assigned",
+            "in_progress",
+            "completed",
+            "partially_completed",
+            "not_done",
+            "abandoned"
+          ]
+        },
+        "assigned_in": {
+          "$ref": "#/$defs/ElementId"
+        },
+        "due": {
+          "$ref": "#/$defs/PartialDate"
+        }
+      }
+    },
+    "FormulationNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "framework",
+        "construct",
+        "statement"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "formulation"
+        },
+        "framework": {
+          "enum": [
+            "cbt",
+            "cpt",
+            "jungian",
+            "systemic",
+            "psychodynamic",
+            "integrative",
+            "other"
+          ]
+        },
+        "construct": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Named theoretical construct, e.g. triangulation, shadow, maintenance_cycle."
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        }
+      }
+    },
+    "EdgeBase": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ElementBase"
+        }
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ElementId"
+        },
+        "target": {
+          "$ref": "#/$defs/ElementId"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "Edge": {
+      "discriminator": {
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RelationshipEdge"
+        },
+        {
+          "$ref": "#/$defs/MemberOfEdge"
+        },
+        {
+          "$ref": "#/$defs/InvolvedInEdge"
+        },
+        {
+          "$ref": "#/$defs/HasEdge"
+        },
+        {
+          "$ref": "#/$defs/OwnsEdge"
+        },
+        {
+          "$ref": "#/$defs/AddressesEdge"
+        },
+        {
+          "$ref": "#/$defs/TargetsEdge"
+        },
+        {
+          "$ref": "#/$defs/InfluencesEdge"
+        },
+        {
+          "$ref": "#/$defs/EvidenceEdge"
+        },
+        {
+          "$ref": "#/$defs/PartOfEdge"
+        },
+        {
+          "$ref": "#/$defs/PrecedesEdge"
+        },
+        {
+          "$ref": "#/$defs/ConcernsEdge"
+        },
+        {
+          "$ref": "#/$defs/AssociatedWithEdge"
+        }
+      ]
+    },
+    "RelationshipEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target",
+        "kind"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "relationship"
+        },
+        "kind": {
+          "$ref": "#/$defs/Slug",
+          "description": "Relationship kind, vocabulary in schema/registry.json (open)."
+        },
+        "quality": {
+          "$ref": "#/$defs/Slug",
+          "description": "Emotional quality of the relationship; open vocabulary, registry.genogram_qualities."
+        },
+        "domain": {
+          "enum": [
+            "emotional",
+            "functional",
+            "financial",
+            "sexual",
+            "social"
+          ]
+        },
+        "directionality": {
+          "enum": [
+            "source_to_target",
+            "target_to_source",
+            "bidirectional"
+          ]
+        },
+        "valence": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "weight": {
+          "$ref": "#/$defs/Unit"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "past",
+            "estranged"
+          ]
+        },
+        "hot_spot": {
+          "type": "boolean"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "when": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "state": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "valence": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "abuse_type": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "physical",
+              "emotional",
+              "sexual",
+              "financial",
+              "neglect"
+            ]
+          },
+          "description": "When quality is abusive or violent."
+        }
+      }
+    },
+    "MemberOfEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "member_of"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "InvolvedInEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "involved_in"
+        },
+        "role": {
+          "enum": [
+            "participant",
+            "affected",
+            "perpetrator",
+            "witness",
+            "supporter",
+            "deceased",
+            "other"
+          ]
+        }
+      }
+    },
+    "HasEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "has"
+        }
+      }
+    },
+    "OwnsEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "owns"
+        }
+      }
+    },
+    "AddressesEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "addresses"
+        }
+      }
+    },
+    "TargetsEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "targets"
+        }
+      }
+    },
+    "InfluencesEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target",
+        "mechanism"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "influences"
+        },
+        "mechanism": {
+          "enum": [
+            "predisposes",
+            "triggers",
+            "causes",
+            "maintains",
+            "reinforces",
+            "exacerbates",
+            "alleviates",
+            "protects_against",
+            "facilitates",
+            "obstructs",
+            "moderates"
+          ]
+        },
+        "strength": {
+          "$ref": "#/$defs/Unit",
+          "description": "Ordinal judgement of the author: 0.25 weak, 0.5 moderate, 0.75 strong, 1 dominant. Not an effect size; no time scale implied (spec/03)."
+        },
+        "formulation_role": {
+          "$ref": "#/$defs/FormulationRole"
+        }
+      }
+    },
+    "EvidenceEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target",
+        "stance"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "evidence"
+        },
+        "stance": {
+          "enum": [
+            "supports",
+            "contradicts"
+          ]
+        },
+        "strength": {
+          "$ref": "#/$defs/Unit"
+        }
+      }
+    },
+    "PartOfEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "part_of"
+        }
+      }
+    },
+    "PrecedesEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "precedes"
+        },
+        "interval": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "ConcernsEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "concerns"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "AssociatedWithEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EdgeBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": {
+          "const": "associated_with"
+        }
+      }
+    },
+    "Fact": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "text"
+      ],
+      "unevaluatedProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/ElementBase"
+        }
+      ],
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/ElementId",
+          "description": "Id of the node or edge this fact is about."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "kind": {
+          "enum": [
+            "biographical",
+            "event",
+            "relationship",
+            "symptom",
+            "secret",
+            "motive",
+            "other"
+          ]
+        },
+        "veracity": {
+          "enum": [
+            "true",
+            "distorted",
+            "false",
+            "unknown"
+          ],
+          "description": "Default: true."
+        }
+      }
+    },
+    "Session": {
+      "type": "object",
+      "required": [
+        "id",
+        "number"
+      ],
+      "additionalProperties": false,
+      "description": "One encounter (session, consultation, assessment meeting) in the course of work (spec/05 §1).",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ElementId"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "date": {
+          "$ref": "#/$defs/PartialDate"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440
+        },
+        "kind": {
+          "enum": [
+            "intake",
+            "assessment",
+            "therapy",
+            "review",
+            "crisis",
+            "follow_up",
+            "termination",
+            "other"
+          ]
+        },
+        "modality": {
+          "enum": [
+            "in_person",
+            "video",
+            "phone",
+            "text",
+            "other"
+          ]
+        },
+        "format": {
+          "enum": [
+            "individual",
+            "couple",
+            "family",
+            "group"
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Person ids present."
+        },
+        "method": {
+          "$ref": "#/$defs/Slug"
+        },
+        "summary": {
+          "$ref": "#/$defs/LongText"
+        },
+        "themes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Elements worked on in the session."
+        },
+        "disclosed": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Elements the client disclosed for the first time in this session."
+        },
+        "homework": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          }
+        },
+        "assessments": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "author_role": {
+                "enum": [
+                  "author",
+                  "client",
+                  "clinician",
+                  "third_party",
+                  "researcher",
+                  "ai",
+                  "system"
+                ]
+              },
+              "author": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "kind": {
+                "enum": [
+                  "progress",
+                  "observation",
+                  "plan",
+                  "other"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "created": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "security": {
+                "$ref": "#/$defs/Security"
+              }
+            }
+          }
+        },
+        "transcript": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional verbatim excerpts. Requires consent for real cases (spec/11).",
+          "properties": {
+            "consent_reference": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "excerpts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "speaker",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "speaker": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "clinician, or a person id"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                }
+              }
+            }
+          }
+        },
+        "graph_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
+        },
+        "summary_security": {
+          "$ref": "#/$defs/Security",
+          "description": "Labels for the session summary; default the session's own labels (spec/04 §3)."
+        }
+      }
+    },
+    "Layout": {
+      "type": "object",
+      "description": "Non-normative layout hints for diagram tools. Consumers MUST ignore unknown members and MUST NOT derive clinical meaning from them.",
+      "properties": {
+        "position": {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "collapsed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ClinicalPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How the person presents in contact with the clinician: a clinical descriptor, not a script.",
+      "properties": {
+        "appearance_behavior": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "communication_style": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "interpersonal_style": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "defense_mechanisms": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "engagement": {
+          "enum": [
+            "engaged",
+            "ambivalent",
+            "reluctant",
+            "mandated",
+            "unknown"
+          ]
+        },
+        "insight": {
+          "enum": [
+            "good",
+            "partial",
+            "limited",
+            "absent",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "attachment": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Attachment description (spec/02 person). category values depend on framework (registry.attachment).",
+          "properties": {
+            "framework": {
+              "enum": [
+                "bartholomew_horowitz",
+                "aai",
+                "clinical_informal"
+              ]
+            },
+            "category": {
+              "$ref": "#/$defs/Slug"
+            },
+            "unresolved": {
+              "type": "boolean",
+              "description": "AAI unresolved/disorganised overlay."
+            },
+            "anxiety": {
+              "$ref": "#/$defs/Unit"
+            },
+            "avoidance": {
+              "$ref": "#/$defs/Unit"
+            },
+            "basis": {
+              "enum": [
+                "clinician_judgement",
+                "instrument",
+                "interview"
+              ]
+            },
+            "instrument": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        }
+      }
+    },
+    "Assessment": {
+      "type": "object",
+      "required": [
+        "id",
+        "instrument",
+        "subject",
+        "date"
+      ],
+      "additionalProperties": false,
+      "description": "Result of a standardised assessment (spec/05 §3).",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ElementId"
+        },
+        "instrument": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "language": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "code": {
+              "$ref": "#/$defs/Code"
+            },
+            "uri": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "registry_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+              "description": "Id in schema/instruments.json (spec/05 §3)."
+            }
+          }
+        },
+        "subject": {
+          "$ref": "#/$defs/ElementId",
+          "description": "Person assessed."
+        },
+        "date": {
+          "$ref": "#/$defs/PartialDate"
+        },
+        "session": {
+          "$ref": "#/$defs/ElementId"
+        },
+        "mode": {
+          "enum": [
+            "self_report",
+            "clinician_rated",
+            "observer_rated",
+            "performance",
+            "interview"
+          ]
+        },
+        "informant": {
+          "$ref": "#/$defs/ElementId",
+          "description": "Person who answered, if not the subject."
+        },
+        "score": {
+          "$ref": "#/$defs/ScoreValue"
+        },
+        "subscales": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/ScoreValue"
+              }
+            ],
+            "required": [
+              "name"
+            ],
+            "unevaluatedProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          }
+        },
+        "band": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Severity band or category defined by the instrument (e.g. moderate)."
+        },
+        "interpretation": {
+          "$ref": "#/$defs/LongText"
+        },
+        "targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Elements this result bears on (symptoms, goals, risks)."
+        },
+        "epistemic": {
+          "$ref": "#/$defs/Epistemic"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
+        }
+      }
+    },
+    "ScoreValue": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "direction": {
+          "enum": [
+            "higher_is_worse",
+            "higher_is_better"
+          ]
+        }
+      }
+    },
+    "Confidentiality": {
+      "enum": [
+        "unrestricted",
+        "normal",
+        "restricted",
+        "very_restricted"
+      ],
+      "description": "Confidentiality label set by the sender (spec/04 §3); informative mapping to HL7 Confidentiality codes U, N, R, V."
+    },
+    "Security": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Security labels that travel with the data (spec/04 §3). They describe the data, not who may access it.",
+      "properties": {
+        "confidentiality": {
+          "$ref": "#/$defs/Confidentiality"
+        },
+        "categories": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "suicide_self_harm",
+              "violence_abuse",
+              "sexual",
+              "substance_use",
+              "legal",
+              "reproductive",
+              "genetic",
+              "third_party_information",
+              "other"
+            ]
+          }
+        },
+        "handling": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "no_redisclosure",
+              "no_ai_processing",
+              "deidentify_before_secondary_use",
+              "delete_after_use"
+            ]
+          },
+          "description": "Obligations the sender places on any recipient."
+        }
+      }
+    },
+    "FormulationRole": {
+      "enum": [
+        "presenting",
+        "predisposing",
+        "precipitating",
+        "perpetuating",
+        "protective"
+      ],
+      "description": "Role of the element in a 5 Ps formulation (spec/02 §formulation roles)."
+    },
+    "FunctioningNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "id",
+        "type",
+        "label",
+        "domain"
+      ],
+      "properties": {
+        "type": {
+          "const": "functioning"
+        },
+        "domain": {
+          "enum": [
+            "work",
+            "study",
+            "family",
+            "social",
+            "intimate_relationships",
+            "self_care",
+            "daily_living",
+            "leisure",
+            "other"
+          ]
+        },
+        "impairment": {
+          "enum": [
+            "none",
+            "mild",
+            "moderate",
+            "severe",
+            "unknown"
+          ]
+        },
+        "course": {
+          "enum": [
+            "improving",
+            "stable",
+            "worsening",
+            "fluctuating"
+          ]
+        }
+      }
+    },
+    "HealthConditionNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "properties": {
+        "type": {
+          "const": "health_condition"
+        },
+        "kind": {
+          "enum": [
+            "medical_condition",
+            "medication",
+            "disability",
+            "pregnancy_postpartum",
+            "neurodevelopmental",
+            "sleep_disorder",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "current",
+            "past",
+            "suspected",
+            "ruled_out",
+            "unknown"
+          ]
+        },
+        "dosage": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "ContextNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "properties": {
+        "type": {
+          "const": "context"
+        },
+        "kind": {
+          "enum": [
+            "cultural_identity",
+            "explanatory_model",
+            "religious_spiritual",
+            "socioeconomic",
+            "housing",
+            "employment",
+            "education",
+            "legal",
+            "migration_displacement",
+            "armed_conflict",
+            "digital",
+            "other"
+          ]
+        },
+        "valence": {
+          "enum": [
+            "stressor",
+            "support",
+            "neutral",
+            "mixed"
+          ]
+        }
+      }
+    },
+    "ProcessNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NodeBase"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "description": "The therapeutic process between client(s) and clinician: alliance, ruptures and repairs, transference and countertransference, resistance, enactments (spec/02).",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "kind"
+      ],
+      "properties": {
+        "type": {
+          "const": "process"
+        },
+        "kind": {
+          "enum": [
+            "alliance",
+            "rupture",
+            "repair",
+            "transference",
+            "countertransference",
+            "resistance",
+            "enactment",
+            "other"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "goal",
+              "task",
+              "bond"
+            ]
+          },
+          "description": "Alliance components the element concerns (Bordin)."
+        },
+        "level": {
+          "enum": [
+            "strong",
+            "adequate",
+            "weak",
+            "strained"
+          ],
+          "description": "Clinician's judgement of alliance strength."
+        },
+        "rupture_type": {
+          "enum": [
+            "withdrawal",
+            "confrontation",
+            "mixed"
+          ],
+          "description": "For kind rupture (Safran & Muran)."
+        },
+        "resolution": {
+          "enum": [
+            "resolved",
+            "partially_resolved",
+            "unresolved",
+            "unknown"
+          ],
+          "description": "For kind rupture."
+        },
+        "valence": {
+          "enum": [
+            "positive",
+            "negative",
+            "mixed",
+            "neutral"
+          ],
+          "description": "For transference and countertransference."
+        },
+        "toward": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,63}$",
+          "description": "Person node the feeling or pattern is directed at, when it is not the clinician (who is not a node)."
+        },
+        "observed_in": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ElementId"
+          },
+          "description": "Sessions in which it was observed (CGF-E110)."
+        }
+      }
+    }
+  }
+}

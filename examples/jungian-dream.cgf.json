@@ -1,0 +1,233 @@
+{
+  "cgf_version": "1.0",
+  "id": "urn:uuid:7c1d0000-0000-4000-8000-0000000000d1",
+  "revision": 1,
+  "meta": {
+    "title": "Jungian example: a recurring dream",
+    "language": "en",
+    "role": "case",
+    "data_origin": "fictional"
+  },
+  "profiles": [
+    {
+      "id": "jungian",
+      "version": "1.0"
+    }
+  ],
+  "case": {
+    "clients": [
+      "ren"
+    ],
+    "setting": "individual",
+    "presenting_summary": "Ren comes with a recurring dream and a sense of being stuck in mid-life."
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "ren",
+        "type": "person",
+        "label": "Ren",
+        "is_client": true,
+        "identity": {
+          "name": "Ren"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "demographics": {
+          "age": 45
+        }
+      },
+      {
+        "id": "dream",
+        "type": "event",
+        "label": "Recurring dream of a locked house",
+        "kind": "other",
+        "description": "A dark house with a locked cellar door; a grey-haired figure waits behind it.",
+        "temporal": {
+          "ongoing": true
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "jungian": {
+            "material": "dream",
+            "symbols": [
+              "house",
+              "cellar",
+              "locked door"
+            ]
+          }
+        }
+      },
+      {
+        "id": "figure",
+        "type": "person",
+        "label": "Grey-haired figure",
+        "identity": {
+          "name": "Grey figure"
+        },
+        "status": "unknown",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician",
+          "confidence": 0.4
+        },
+        "extensions": {
+          "jungian": {
+            "inner_figure": true,
+            "archetype": "shadow"
+          }
+        }
+      },
+      {
+        "id": "anx",
+        "type": "emotion",
+        "label": "Dread on waking",
+        "emotion": "fear",
+        "intensity": 65,
+        "valence": "negative",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "cmplx",
+        "type": "formulation",
+        "label": "Authority complex",
+        "framework": "jungian",
+        "construct": "complex",
+        "statement": "An affect-laden cluster around critical authority figures, possibly linked to the father.",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician",
+          "confidence": 0.5
+        },
+        "extensions": {
+          "jungian": {
+            "archetype": "shadow",
+            "polarity": "submission / rebellion"
+          }
+        }
+      },
+      {
+        "id": "tr",
+        "type": "formulation",
+        "label": "Therapeutic relationship pattern",
+        "framework": "jungian",
+        "construct": "transference",
+        "statement": "Ren tests whether the therapist will judge him as his father did.",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "observation",
+          "asserted_by": "clinician",
+          "confidence": 0.5
+        },
+        "extensions": {
+          "jungian": {
+            "transference_direction": "transference"
+          }
+        }
+      },
+      {
+        "id": "req",
+        "type": "request",
+        "label": "Dread at night",
+        "verbatim": "I keep dreaming about the same house and I wake up afraid.",
+        "urgency": "chronic",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "risk_screen",
+        "type": "risk",
+        "label": "Risk screened",
+        "kind": "suicide",
+        "level": "none",
+        "status": "denied",
+        "risk_formulation": "Denies suicidal thoughts and intent; screened at the first meeting."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "involved_in",
+        "source": "ren",
+        "target": "dream",
+        "role": "participant"
+      },
+      {
+        "id": "e2",
+        "type": "involved_in",
+        "source": "figure",
+        "target": "dream",
+        "role": "participant"
+      },
+      {
+        "id": "e3",
+        "type": "influences",
+        "source": "dream",
+        "target": "anx",
+        "mechanism": "triggers"
+      },
+      {
+        "id": "e4",
+        "type": "has",
+        "source": "ren",
+        "target": "anx"
+      },
+      {
+        "id": "e5",
+        "type": "concerns",
+        "source": "cmplx",
+        "target": "figure",
+        "role": "personification"
+      },
+      {
+        "id": "e6",
+        "type": "concerns",
+        "source": "cmplx",
+        "target": "dream"
+      },
+      {
+        "id": "e7",
+        "type": "concerns",
+        "source": "tr",
+        "target": "ren",
+        "role": "client"
+      },
+      {
+        "id": "e8",
+        "type": "evidence",
+        "source": "dream",
+        "target": "cmplx",
+        "stance": "supports",
+        "strength": 0.4
+      },
+      {
+        "id": "e9",
+        "type": "owns",
+        "source": "ren",
+        "target": "req"
+      },
+      {
+        "id": "e_risk_screen",
+        "type": "has",
+        "source": "ren",
+        "target": "risk_screen"
+      }
+    ]
+  }
+}

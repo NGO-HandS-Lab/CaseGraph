@@ -1,0 +1,197 @@
+{
+  "$comment": "Level 2 semantic constraints of CGF 1.0: domain/range of edge types. Normative; mirrored in spec/03-edge-types.md. 'ALL' expands to every node type.",
+  "node_types": [
+    "person",
+    "group",
+    "event",
+    "symptom",
+    "belief",
+    "emotion",
+    "behavior",
+    "resource",
+    "barrier",
+    "risk",
+    "diagnosis",
+    "request",
+    "goal",
+    "intervention",
+    "homework",
+    "formulation",
+    "functioning",
+    "health_condition",
+    "context",
+    "process"
+  ],
+  "edge_types": {
+    "relationship": {
+      "source": [
+        "person",
+        "group"
+      ],
+      "target": [
+        "person",
+        "group"
+      ],
+      "symmetric_when": {
+        "$comment": "Symmetry of a relationship edge is a property of its kind (registry.relationship_kinds[kind].symmetric). directionality describes the flow of the quality, not the roles."
+      },
+      "cardinality": "many"
+    },
+    "member_of": {
+      "source": [
+        "person",
+        "group"
+      ],
+      "target": [
+        "group"
+      ]
+    },
+    "involved_in": {
+      "source": [
+        "person",
+        "group"
+      ],
+      "target": [
+        "event",
+        "context"
+      ]
+    },
+    "has": {
+      "source": [
+        "person"
+      ],
+      "target": [
+        "symptom",
+        "belief",
+        "emotion",
+        "behavior",
+        "resource",
+        "barrier",
+        "risk",
+        "diagnosis",
+        "functioning",
+        "health_condition",
+        "context",
+        "process"
+      ]
+    },
+    "owns": {
+      "source": [
+        "person"
+      ],
+      "target": [
+        "request",
+        "goal",
+        "homework"
+      ]
+    },
+    "addresses": {
+      "pairs": [
+        [
+          "goal",
+          "request"
+        ],
+        [
+          "intervention",
+          "goal"
+        ],
+        [
+          "homework",
+          "goal"
+        ]
+      ]
+    },
+    "targets": {
+      "source": [
+        "goal",
+        "intervention",
+        "homework"
+      ],
+      "target": [
+        "symptom",
+        "belief",
+        "emotion",
+        "behavior",
+        "risk",
+        "barrier",
+        "resource",
+        "event",
+        "formulation",
+        "functioning",
+        "health_condition",
+        "context",
+        "process"
+      ]
+    },
+    "influences": {
+      "source": [
+        "person",
+        "group",
+        "event",
+        "symptom",
+        "belief",
+        "emotion",
+        "behavior",
+        "resource",
+        "barrier",
+        "risk",
+        "intervention",
+        "homework",
+        "formulation",
+        "functioning",
+        "health_condition",
+        "context",
+        "process"
+      ],
+      "target": [
+        "symptom",
+        "belief",
+        "emotion",
+        "behavior",
+        "risk",
+        "goal",
+        "barrier",
+        "resource",
+        "event",
+        "functioning",
+        "health_condition",
+        "process"
+      ]
+    },
+    "evidence": {
+      "source": "ALL",
+      "target": "ALL"
+    },
+    "part_of": {
+      "rule": "source and target have the same node type, OR target is a diagnosis or formulation",
+      "acyclic": true
+    },
+    "precedes": {
+      "source": [
+        "event",
+        "process"
+      ],
+      "target": [
+        "event",
+        "process"
+      ],
+      "acyclic": true,
+      "$comment": "Temporal order of events, and of process episodes (a rupture precedes its repair)."
+    },
+    "concerns": {
+      "source": [
+        "formulation"
+      ],
+      "target": "ALL"
+    },
+    "associated_with": {
+      "source": "ALL",
+      "target": "ALL",
+      "symmetric": true
+    }
+  },
+  "primary_edge_cardinality": {
+    "owns": "each request and goal SHOULD be the target of exactly one owns edge",
+    "addresses": "each goal SHOULD be the source of at least one addresses edge"
+  }
+}

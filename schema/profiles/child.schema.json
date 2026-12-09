@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/profiles/child.schema.json",
+  "title": "CGF profile: child",
+  "description": "Child and adolescent cases: guardians and consent, assent, developmental history, school, informants.",
+  "$comment": "Each $defs key addresses one place where extensions.child may appear: document, session, node_<type>, edge_<type>. Absent keys mean the profile defines nothing for that place (members are then rejected).",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "consent": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "guardian_consent": {
+              "enum": [
+                "obtained",
+                "not_required",
+                "refused",
+                "unknown"
+              ]
+            },
+            "child_assent": {
+              "enum": [
+                "given",
+                "not_given",
+                "not_applicable",
+                "unknown"
+              ]
+            },
+            "legal_basis_note": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        },
+        "informants": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "description": "Person nodes who provided information (parents, teachers)."
+        }
+      }
+    },
+    "node_person": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "developmental_stage": {
+          "enum": [
+            "infancy",
+            "early_childhood",
+            "middle_childhood",
+            "early_adolescence",
+            "late_adolescence"
+          ]
+        },
+        "school": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "setting": {
+              "enum": [
+                "preschool",
+                "primary",
+                "secondary",
+                "vocational",
+                "home_schooled",
+                "not_in_school",
+                "other"
+              ]
+            },
+            "grade": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "special_educational_needs": {
+              "type": "boolean"
+            },
+            "attendance": {
+              "enum": [
+                "regular",
+                "irregular",
+                "school_refusal",
+                "excluded",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        "developmental_history": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pregnancy_birth": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "milestones": {
+              "enum": [
+                "typical",
+                "delayed",
+                "advanced",
+                "mixed",
+                "unknown"
+              ]
+            },
+            "milestones_note": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "early_temperament": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        },
+        "custody": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "arrangement": {
+              "enum": [
+                "both_parents",
+                "shared",
+                "single_parent",
+                "guardian",
+                "foster_care",
+                "residential_care",
+                "other",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      }
+    },
+    "edge_relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "legal_responsibility": {
+          "type": "boolean",
+          "description": "The source has legal parental responsibility for the target."
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "present_guardians": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,63}$"
+          }
+        },
+        "setting": {
+          "enum": [
+            "with_child_alone",
+            "with_guardians",
+            "joint",
+            "school",
+            "home",
+            "other"
+          ]
+        }
+      }
+    }
+  }
+}

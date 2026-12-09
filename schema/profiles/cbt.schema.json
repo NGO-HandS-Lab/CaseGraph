@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/profiles/cbt.schema.json",
+  "title": "CGF profile: cbt",
+  "description": "Cognitive-behavioural case conceptualisation (Beck / Persons style): beliefs hierarchy, distortions, maintaining cycles, CBT techniques.",
+  "$comment": "Each $defs key addresses one place where extensions.cbt may appear: document, session, node_<type>, edge_<type>. Absent keys mean the profile defines nothing for that place (members are then rejected).",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conceptualization_model": {
+          "enum": [
+            "beck_ccd",
+            "persons_case_formulation",
+            "other"
+          ]
+        }
+      }
+    },
+    "node_belief": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "distortions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "conviction_before": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "conviction_after": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "alternative_thought": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "node_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "is_situation": {
+          "type": "boolean",
+          "description": "Event is a concrete situation in the situation→thought→emotion→behaviour chain."
+        }
+      }
+    },
+    "node_behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cbt_role": {
+          "enum": [
+            "compensatory_strategy",
+            "safety_behavior",
+            "avoidance",
+            "coping",
+            "other"
+          ]
+        }
+      }
+    },
+    "node_formulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "enum": [
+            "relevant_history",
+            "core_beliefs",
+            "conditional_assumptions",
+            "compensatory_strategies",
+            "situation_cycle",
+            "strengths",
+            "treatment_plan",
+            "other"
+          ]
+        }
+      }
+    },
+    "node_intervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "technique_code": {
+          "enum": [
+            "agenda_setting",
+            "feedback",
+            "guided_discovery",
+            "socratic_questioning",
+            "thought_record",
+            "cognitive_restructuring",
+            "behavioral_experiment",
+            "activity_scheduling",
+            "exposure",
+            "skills_training",
+            "relapse_prevention",
+            "psychoeducation",
+            "other"
+          ]
+        }
+      }
+    },
+    "node_homework": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "thought_record",
+            "behavioral_experiment",
+            "activity_log",
+            "exposure_practice",
+            "reading",
+            "other"
+          ]
+        }
+      }
+    }
+  }
+}

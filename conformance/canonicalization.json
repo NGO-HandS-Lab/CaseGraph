@@ -1,0 +1,82 @@
+{
+  "$comment": "RFC 8785 canonical form as CGF uses it (spec/08 §7): \"canonical\" is the exact text whose UTF-8 bytes are hashed. A case with \"error\": true has no canonical form: RFC 8785 §3.2.2.2 requires the implementation to fail (here, a lone UTF-16 surrogate).",
+  "cases": [
+    {
+      "id": "rfc8785-key-order",
+      "value": {
+        "1": "One",
+        "€": "Euro Sign",
+        "\r": "Carriage Return",
+        "דּ": "Hebrew Letter Dalet With Dagesh",
+        "😀": "Emoji: Grinning Face",
+        "": "Control",
+        "ö": "Latin Small Letter O With Diaeresis"
+      },
+      "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+      "sha256": "5e321556d22018a9656991a9e94f77ec175fa193e52a2429d312f8419ec8b08c"
+    },
+    {
+      "id": "numbers",
+      "value": {
+        "a": 1,
+        "b": 1,
+        "c": 0.1,
+        "d": 1e+21,
+        "e": 1e-7,
+        "f": 100000000000000000000,
+        "g": 0,
+        "h": 4.5,
+        "i": 0.000001,
+        "j": 333333333.3333333
+      },
+      "canonical": "{\"a\":1,\"b\":1,\"c\":0.1,\"d\":1e+21,\"e\":1e-7,\"f\":100000000000000000000,\"g\":0,\"h\":4.5,\"i\":0.000001,\"j\":333333333.3333333}",
+      "sha256": "b6bbfa02699fca08d7641b5323393cf1b5fb3380199db5ee288f5c32c37aa86a"
+    },
+    {
+      "id": "strings",
+      "value": {
+        "s": "quote \" backslash \\ slash / newline \n tab \t del  nul-like \u0001 lone é ü 文 😀"
+      },
+      "canonical": "{\"s\":\"quote \\\" backslash \\\\ slash / newline \\n tab \\t del  nul-like \\u0001 lone é ü 文 😀\"}",
+      "sha256": "7ef2119dc46853c279533f29b88ab5325ad365fd6ad712ba48972c55dac5f4d1"
+    },
+    {
+      "id": "nesting-and-empty",
+      "value": {
+        "z": [],
+        "y": {},
+        "x": [
+          null,
+          true,
+          false,
+          [
+            1,
+            [
+              2,
+              {
+                "b": 1,
+                "a": 2
+              }
+            ]
+          ]
+        ]
+      },
+      "canonical": "{\"x\":[null,true,false,[1,[2,{\"a\":2,\"b\":1}]]],\"y\":{},\"z\":[]}",
+      "sha256": "1bd7366ead9c8806ccbcb904ef08c985dfb0c5e393a03f20be9188dc72ac23f9"
+    },
+    {
+      "id": "rfc8785-lone-high-surrogate",
+      "value": {
+        "note": "\ud800"
+      },
+      "error": true
+    },
+    {
+      "id": "rfc8785-lone-low-surrogate-in-key",
+      "value": {
+        "k\udc00": 1
+      },
+      "error": true
+    }
+  ]
+}

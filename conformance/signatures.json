@@ -1,0 +1,86 @@
+{
+  "$comment": "Signature verification cases (spec/08 §7a). expect.status is the result for the single signature of the document; expect.counts_as_author is true only when the signature is verified, the key set binds the key to the signer, and the signer is an author listed in meta.authors.",
+  "cases": [
+    {
+      "description": "Ed25519 signature by the author with the author's key",
+      "document": "signatures/signed-by-author.cgf.json",
+      "keys": "signatures/keys.json",
+      "expect": {
+        "status": "verified",
+        "counts_as_author": true
+      }
+    },
+    {
+      "description": "ES256 signature (raw R||S) by the author",
+      "document": "signatures/signed-by-author-es256.cgf.json",
+      "keys": "signatures/keys.json",
+      "expect": {
+        "status": "verified",
+        "counts_as_author": true
+      }
+    },
+    {
+      "description": "The same document checked with a key set that does not say whose key it is",
+      "document": "signatures/signed-by-author.cgf.json",
+      "keys": "signatures/keys-unbound.json",
+      "expect": {
+        "status": "verified",
+        "counts_as_author": false
+      }
+    },
+    {
+      "description": "A valid signature made with another person's key that names the author as signer: verified, but not the author's",
+      "document": "signatures/other-key-names-author.cgf.json",
+      "keys": "signatures/keys.json",
+      "expect": {
+        "status": "verified",
+        "counts_as_author": false
+      }
+    },
+    {
+      "description": "The signer member was changed after signing; it no longer equals the signed header",
+      "document": "signatures/signer-rewritten.cgf.json",
+      "keys": "signatures/keys.json",
+      "expect": {
+        "status": "invalid",
+        "counts_as_author": false
+      }
+    },
+    {
+      "description": "Content changed after sealing and signing",
+      "document": "signatures/content-changed.cgf.json",
+      "keys": "signatures/keys.json",
+      "expect": {
+        "status": "digest_mismatch",
+        "counts_as_author": false
+      }
+    },
+    {
+      "description": "Content changed and re-sealed; the old signature was made over another digest",
+      "document": "signatures/resealed-old-signature.cgf.json",
+      "keys": "signatures/keys.json",
+      "expect": {
+        "status": "invalid",
+        "counts_as_author": false
+      }
+    },
+    {
+      "description": "Correctly signed, but the protected header has a \"crit\" member",
+      "document": "signatures/crit-header.cgf.json",
+      "keys": "signatures/keys.json",
+      "expect": {
+        "status": "invalid",
+        "counts_as_author": false
+      }
+    },
+    {
+      "description": "No keys known to the verifier",
+      "document": "signatures/signed-by-author.cgf.json",
+      "keys": null,
+      "expect": {
+        "status": "unknown_key",
+        "counts_as_author": false
+      }
+    }
+  ]
+}

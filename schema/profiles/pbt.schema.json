@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/profiles/pbt.schema.json",
+  "title": "CGF profile: pbt",
+  "description": "Process-based therapy and idiographic networks: processes classified by the Extended Evolutionary Meta-Model (EEMM), weighted and time-lagged influences.",
+  "$comment": "Each $defs key addresses one place where extensions.pbt may appear: document, session, node_<type>, edge_<type>. Absent keys mean the profile defines nothing for that place (members are then rejected).",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "network_basis": {
+          "enum": [
+            "clinician_judgement",
+            "client_perceived",
+            "collaborative",
+            "statistical_estimate",
+            "llm_assisted"
+          ],
+          "description": "How the network was built."
+        },
+        "time_scale": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO 8601 duration of one measurement occasion for statistical networks, e.g. P1D."
+        }
+      }
+    },
+    "node_symptom": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_belief": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_emotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_barrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_functioning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "node_process": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eemm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "enum": [
+                "affect",
+                "cognition",
+                "attention",
+                "self",
+                "motivation",
+                "overt_behavior"
+              ]
+            },
+            "level": {
+              "enum": [
+                "biophysiological",
+                "psychological",
+                "sociocultural"
+              ]
+            },
+            "function": {
+              "enum": [
+                "variation",
+                "selection",
+                "retention",
+                "context"
+              ]
+            },
+            "adaptive": {
+              "enum": [
+                "adaptive",
+                "maladaptive",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "process_name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "edge_influences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weight": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Signed weight on the network's own scale (positive = increases the target)."
+        },
+        "lag": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO 8601 duration between cause and effect, e.g. PT2H, P1D; P0D for contemporaneous."
+        },
+        "estimation": {
+          "enum": [
+            "clinician_judgement",
+            "client_rating",
+            "statistical",
+            "llm_assisted"
+          ]
+        },
+        "ci_low": {
+          "type": "number"
+        },
+        "ci_high": {
+          "type": "number"
+        },
+        "method_note": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}

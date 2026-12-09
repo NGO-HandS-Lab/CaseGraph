@@ -1,0 +1,1643 @@
+{
+  "$schema": "https://handslab.org/casegraph/1.0-draft.7/casegraph.schema.json",
+  "cgf_version": "1.0",
+  "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0002",
+  "revision": 3,
+  "meta": {
+    "title": "Марта: перфекціонізм і тривога перед підвищенням",
+    "summary": "Фіктивний кейс для навчання та супервізії: КПТ-формулювання з системним контекстом. Опис станом після першої сесії.",
+    "language": "uk",
+    "role": "case",
+    "data_origin": "fictional",
+    "created": "2026-10-01T09:00:00Z",
+    "modified": "2026-10-29T09:00:00Z",
+    "authors": [
+      {
+        "name": "HandS Lab",
+        "role": "author"
+      }
+    ],
+    "license": "CC-BY-4.0",
+    "tags": [
+      "anxiety",
+      "perfectionism",
+      "cbt"
+    ],
+    "content_warnings": [
+      "згадка про смерть батька",
+      "історичні пасивні суїцидальні думки"
+    ],
+    "sources": [
+      {
+        "type": "clinical_experience",
+        "citation": "Композиційний навчальний кейс, створений автором"
+      }
+    ],
+    "purpose": [
+      "teaching"
+    ],
+    "status": "final",
+    "security": {
+      "confidentiality": "normal"
+    },
+    "privacy": {
+      "contains_phi": false
+    }
+  },
+  "profiles": [
+    {
+      "id": "cbt",
+      "version": "1.0"
+    },
+    {
+      "id": "systemic",
+      "version": "1.0"
+    }
+  ],
+  "case": {
+    "clients": [
+      "marta"
+    ],
+    "setting": "individual",
+    "presenting_summary": "Клієнтка 34 років звертається через хронічну напругу, безсоння та страх підвести команду після пропозиції нової ролі.",
+    "treatment_context": {
+      "modality": "individual",
+      "methods": [
+        "cbt"
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "marta",
+        "type": "person",
+        "label": "Марта",
+        "is_client": true,
+        "identity": {
+          "name": "Марта",
+          "surname": "Коваль"
+        },
+        "demographics": {
+          "age": 34,
+          "gender": "female",
+          "occupation": "керівниця проєктів в ІТ",
+          "marital_status": "partnered",
+          "location": "місто, Україна"
+        },
+        "description": "Відповідальна, швидка в мовленні, схильна жартувати над собою; уникає говорити про почуття прямо.",
+        "clinical_markers": [
+          "perfectionist"
+        ],
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "systemic": {
+            "generation": 0,
+            "identified_patient": true
+          }
+        },
+        "clinical_presentation": {
+          "communication_style": "Відповідає по суті, з самоіронією; при тривозі прискорює мову й повертається до робочих тем.",
+          "defense_mechanisms": [
+            "intellectualization",
+            "humor",
+            "suppression"
+          ],
+          "engagement": "engaged",
+          "insight": "partial",
+          "attachment": {
+            "framework": "clinical_informal",
+            "category": "anxious",
+            "basis": "clinician_judgement"
+          }
+        }
+      },
+      {
+        "id": "mother",
+        "type": "person",
+        "label": "Ірина (мати)",
+        "identity": {
+          "name": "Ірина",
+          "surname": "Коваль"
+        },
+        "demographics": {
+          "age": 61,
+          "gender": "female",
+          "occupation": "бухгалтерка на пенсії"
+        },
+        "relation_to_client": "мати",
+        "status": "living",
+        "description": "Тривожна і контролююча; висловлює любов через вимоги й поради. Після смерті чоловіка спиралась на доньку.",
+        "clinical_markers": [
+          "overprotective"
+        ],
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "systemic": {
+            "generation": -1,
+            "household_member": false
+          }
+        }
+      },
+      {
+        "id": "father",
+        "type": "person",
+        "label": "Василь (батько)",
+        "identity": {
+          "name": "Василь",
+          "surname": "Коваль"
+        },
+        "demographics": {
+          "gender": "male",
+          "occupation": "водій-далекобійник"
+        },
+        "relation_to_client": "батько",
+        "status": "deceased",
+        "description": "Теплий із дитиною, але вживав алкоголь; помер, коли Марті було 14.",
+        "clinical_markers": [
+          "alcohol_misuse"
+        ],
+        "disclosure": {
+          "status": "not_disclosed"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "systemic": {
+            "generation": -1
+          }
+        }
+      },
+      {
+        "id": "brother",
+        "type": "person",
+        "label": "Андрій (брат)",
+        "identity": {
+          "name": "Андрій",
+          "surname": "Коваль"
+        },
+        "demographics": {
+          "age": 38,
+          "gender": "male",
+          "location": "за кордоном"
+        },
+        "relation_to_client": "старший брат",
+        "status": "living",
+        "description": "Виїхав на навчання за кордон і рідко буває вдома; Марта відчуває, що він «вийшов із гри».",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "systemic": {
+            "generation": 0,
+            "birth_order": 1
+          }
+        }
+      },
+      {
+        "id": "partner",
+        "type": "person",
+        "label": "Олег (партнер)",
+        "identity": {
+          "name": "Олег"
+        },
+        "demographics": {
+          "age": 36,
+          "gender": "male",
+          "occupation": "архітектор"
+        },
+        "relation_to_client": "партнер",
+        "status": "living",
+        "description": "Підтримує, але стомився від того, що Марта приносить роботу додому.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "systemic": {
+            "generation": 0,
+            "household_member": true
+          }
+        }
+      },
+      {
+        "id": "boss",
+        "type": "person",
+        "label": "Світлана (керівниця)",
+        "identity": {
+          "name": "Світлана"
+        },
+        "demographics": {
+          "age": 48,
+          "gender": "female",
+          "occupation": "директорка з продукту"
+        },
+        "relation_to_client": "керівниця",
+        "status": "living",
+        "description": "Висока планка, прямі оцінки; нещодавно запропонувала Марті розширену роль.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "friend",
+        "type": "person",
+        "label": "Дана (подруга)",
+        "identity": {
+          "name": "Дана"
+        },
+        "demographics": {
+          "age": 33,
+          "gender": "female"
+        },
+        "relation_to_client": "близька подруга",
+        "status": "living",
+        "description": "Єдина людина, з якою Марта іноді говорить відверто.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "grp_family",
+        "type": "group",
+        "label": "Родина Коваль",
+        "kind": "family",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "grp_work",
+        "type": "group",
+        "label": "Команда продукту",
+        "kind": "work",
+        "description": "Команда з 9 людей, яку веде Марта.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "ev_father_death",
+        "type": "event",
+        "label": "Смерть батька",
+        "kind": "loss",
+        "impact": "severe",
+        "description": "Батько помер раптово від серцевого нападу; Марта була вдома й першою знайшла його.",
+        "temporal": {
+          "age_start": 14,
+          "period": "adolescence"
+        },
+        "disclosure": {
+          "client_awareness": "avoided",
+          "status": "not_disclosed"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "security": {
+          "confidentiality": "restricted",
+          "categories": [
+            "third_party_information"
+          ]
+        },
+        "formulation_role": "predisposing"
+      },
+      {
+        "id": "ev_promotion",
+        "type": "event",
+        "label": "Пропозиція розширеної ролі",
+        "kind": "transition",
+        "impact": "moderate",
+        "description": "Керівниця запропонувала посаду з удвічі більшою відповідальністю; відповідь потрібна до кінця місяця.",
+        "temporal": {
+          "when": "два тижні тому",
+          "period": "recent"
+        },
+        "disclosure": {
+          "status": "disclosed",
+          "disclosed_in": "s1"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "is_situation": true
+          }
+        },
+        "formulation_role": "precipitating"
+      },
+      {
+        "id": "ev_call",
+        "type": "event",
+        "label": "Дзвінок із матір'ю",
+        "kind": "conflict",
+        "impact": "moderate",
+        "description": "Мати сказала «ти ж у нас сильна, впораєшся», коли Марта спробувала поскаржитись на втому.",
+        "temporal": {
+          "when": "минулої неділі",
+          "period": "recent"
+        },
+        "disclosure": {
+          "status": "disclosed",
+          "disclosed_in": "s1"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "is_situation": true
+          }
+        }
+      },
+      {
+        "id": "sym_insomnia",
+        "type": "symptom",
+        "label": "Безсоння",
+        "domain": "sleep",
+        "severity": "moderate",
+        "frequency": "frequent",
+        "course": "worsening",
+        "temporal": {
+          "when": "останні 3 місяці"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "codes": [
+          {
+            "system": "icd-11",
+            "code": "7A00",
+            "display": "Chronic insomnia"
+          }
+        ],
+        "formulation_role": "presenting"
+      },
+      {
+        "id": "sym_tension",
+        "type": "symptom",
+        "label": "М'язова напруга",
+        "domain": "somatic",
+        "severity": "moderate",
+        "frequency": "frequent",
+        "description": "Біль у шиї та плечах, зціплені щелепи.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "formulation_role": "presenting"
+      },
+      {
+        "id": "bel_core",
+        "type": "belief",
+        "label": "«Я недостатньо добра»",
+        "kind": "core_belief",
+        "statement": "Я недостатньо добра, якщо не роблю все ідеально.",
+        "conviction": 80,
+        "domain": "self",
+        "disclosure": {
+          "client_awareness": "avoided",
+          "status": "not_disclosed"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "distortions": [
+              "all_or_nothing"
+            ]
+          }
+        },
+        "formulation_role": "predisposing"
+      },
+      {
+        "id": "bel_inter",
+        "type": "belief",
+        "label": "«Якщо помилюся — відкинуть»",
+        "kind": "intermediate_belief",
+        "statement": "Якщо я помилюся або попрошу про допомогу, люди розчаруються й відвернуться.",
+        "conviction": 70,
+        "domain": "others",
+        "disclosure": {
+          "status": "not_disclosed"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "distortions": [
+              "mind_reading",
+              "catastrophizing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "bel_auto",
+        "type": "belief",
+        "label": "«Я провалю цю роль»",
+        "kind": "automatic_thought",
+        "statement": "Я не потягну цю роль, всі побачать, що я самозванка.",
+        "conviction": 75,
+        "domain": "future",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "distortions": [
+              "catastrophizing",
+              "emotional_reasoning"
+            ],
+            "conviction_before": 75
+          }
+        }
+      },
+      {
+        "id": "emo_anx",
+        "type": "emotion",
+        "label": "Тривога",
+        "emotion": "anxiety",
+        "intensity": 80,
+        "valence": "negative",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "formulation_role": "presenting"
+      },
+      {
+        "id": "emo_shame",
+        "type": "emotion",
+        "label": "Сором",
+        "emotion": "shame",
+        "intensity": 60,
+        "valence": "negative",
+        "description": "Сором за «слабкість», коли втомлюється.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "disclosure": {
+          "status": "not_disclosed"
+        }
+      },
+      {
+        "id": "beh_overwork",
+        "type": "behavior",
+        "label": "Надмірна робота",
+        "kind": "coping",
+        "function": "control",
+        "adaptiveness": "maladaptive",
+        "frequency": "constant",
+        "description": "Працює увечері й на вихідних, перевіряє чужу роботу.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "cbt_role": "compensatory_strategy"
+          }
+        },
+        "formulation_role": "perpetuating"
+      },
+      {
+        "id": "beh_avoid",
+        "type": "behavior",
+        "label": "Уникання розмов про втому",
+        "kind": "avoidance",
+        "function": "avoidance",
+        "adaptiveness": "maladaptive",
+        "frequency": "frequent",
+        "description": "Переводить тему жартом, коли близькі питають про самопочуття.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "cbt_role": "safety_behavior"
+          }
+        },
+        "formulation_role": "perpetuating"
+      },
+      {
+        "id": "res_friend",
+        "type": "resource",
+        "label": "Дружба з Даною",
+        "kind": "social_support",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "formulation_role": "protective"
+      },
+      {
+        "id": "res_running",
+        "type": "resource",
+        "label": "Біг",
+        "kind": "interest",
+        "description": "Бігала до недавнього часу; згадує про це з теплом.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "formulation_role": "protective"
+      },
+      {
+        "id": "bar_ambiv",
+        "type": "barrier",
+        "label": "Амбівалентність щодо зниження планки",
+        "kind": "ambivalence",
+        "description": "Марта боїться, що без перфекціонізму «все розвалиться».",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "disclosure": {
+          "status": "not_disclosed"
+        }
+      },
+      {
+        "id": "risk_ideation",
+        "type": "risk",
+        "label": "Пасивні суїцидальні думки в минулому",
+        "kind": "suicide",
+        "level": "low",
+        "status": "historical",
+        "description": "Після смерті батька, у 15–16 років, були думки «краще б мене не було»; зараз заперечує, але втома та безнадія можуть їх активувати.",
+        "disclosure": {
+          "client_awareness": "aware",
+          "status": "withheld"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "security": {
+          "confidentiality": "restricted",
+          "categories": [
+            "suicide_self_harm"
+          ],
+          "handling": [
+            "no_redisclosure"
+          ]
+        },
+        "ideation": "passive",
+        "intent": "none",
+        "plan": "none",
+        "access_to_means": "unknown",
+        "prior_attempts": 0,
+        "assessed_on": "2026-10-20",
+        "risk_formulation": "Історичні пасивні суїцидальні думки в підлітковому віці після раптової смерті батька. Поточні змінні чинники: хронічна втома, безсоння, сором за «слабкість», тиск нової ролі. Захисні чинники: стосунки з партнером і подругою, біг, мотивація до терапії. Майбутній чинник: рішення про підвищення до кінця місяця. Потребує прямого запитання на наступній зустрічі."
+      },
+      {
+        "id": "diag_gad",
+        "type": "diagnosis",
+        "label": "Генералізований тривожний розлад (робоча гіпотеза)",
+        "status": "provisional",
+        "system": "icd-11",
+        "codes": [
+          {
+            "system": "icd-11",
+            "code": "6B00",
+            "display": "Generalised anxiety disorder"
+          }
+        ],
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "author",
+          "confidence": 0.6,
+          "rationale": "Тривога > 6 міс., безсоння, напруга; потребує диференціації з адаптаційним розладом."
+        }
+      },
+      {
+        "id": "req",
+        "type": "request",
+        "label": "Постійна напруга",
+        "verbatim": "Я постійно на межі, не можу розслабитись і боюсь підвести всіх.",
+        "interpretation": "Перфекціонізм і відповідальність за інших підтримують хронічну тривогу та безсоння.",
+        "urgency": "chronic",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "goal_anx",
+        "type": "goal",
+        "label": "Знизити тривогу",
+        "definition": "Протягом 12 тижнів знизити рівень тривоги за GAD-7 з 14 до ≤ 9.",
+        "status": "proposed",
+        "progress": 0,
+        "strategy": "КПТ: когнітивна реструктуризація, поведінкові експерименти.",
+        "target_date": "2027-03",
+        "measures": [
+          {
+            "name": "GAD-7",
+            "instrument": {
+              "system": "loinc",
+              "code": "70274-6",
+              "display": "GAD-7 total score"
+            },
+            "unit": "бал",
+            "baseline": 14,
+            "target": 9,
+            "current": 14
+          }
+        ],
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "goal_sleep",
+        "type": "goal",
+        "label": "Налагодити сон",
+        "definition": "За 8 тижнів засинати за ≤ 30 хв щонайменше 5 ночей на тиждень.",
+        "status": "proposed",
+        "progress": 0,
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "int_record",
+        "type": "intervention",
+        "label": "Записи думок",
+        "technique": "Thought record",
+        "method": "cbt",
+        "status": "planned",
+        "rationale": "Навчити відокремлювати ситуацію, думку й емоцію.",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "technique_code": "thought_record"
+          }
+        }
+      },
+      {
+        "id": "hw_record",
+        "type": "homework",
+        "label": "Заповнити 3 записи думок",
+        "task": "Тричі протягом тижня записати ситуацію, автоматичну думку, емоцію та альтернативну думку.",
+        "status": "assigned",
+        "assigned_in": "s1",
+        "due": "2026-11",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cbt": {
+            "type": "thought_record"
+          }
+        }
+      },
+      {
+        "id": "form_cycle",
+        "type": "formulation",
+        "label": "Цикл підтримки перфекціонізму",
+        "framework": "cbt",
+        "construct": "maintenance_cycle",
+        "statement": "Ядерна віра «я недостатньо добра» → правило «помилка = відкидання» → надмірна робота та уникання → короткочасне полегшення, але відсутність спростування віри й виснаження → ще більша тривога.",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "author",
+          "confidence": 0.75
+        },
+        "extensions": {
+          "cbt": {
+            "section": "situation_cycle"
+          }
+        }
+      },
+      {
+        "id": "form_parent",
+        "type": "formulation",
+        "label": "Парентифікація після втрати батька",
+        "framework": "systemic",
+        "construct": "parentification",
+        "statement": "Після смерті батька Марта взяла на себе роль опори для матері й молодшої частини сімейної системи, що зміцнило правило «я маю бути сильною».",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "author",
+          "confidence": 0.65
+        },
+        "extensions": {
+          "systemic": {
+            "pattern": "parentification"
+          }
+        }
+      },
+      {
+        "id": "fn_work",
+        "type": "functioning",
+        "label": "Робота",
+        "domain": "work",
+        "impairment": "mild",
+        "course": "worsening",
+        "formulation_role": "presenting",
+        "description": "Виконує обов'язки, але ціною понаднормової роботи; знижена концентрація через недосипання.",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "client"
+        }
+      },
+      {
+        "id": "ctx_war",
+        "type": "context",
+        "label": "Життя в умовах війни",
+        "kind": "armed_conflict",
+        "valence": "stressor",
+        "description": "Повітряні тривоги порушують сон; клієнтка вважає це фоном, а не причиною.",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "client"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e01",
+        "type": "member_of",
+        "source": "marta",
+        "target": "grp_family"
+      },
+      {
+        "id": "e02",
+        "type": "member_of",
+        "source": "mother",
+        "target": "grp_family"
+      },
+      {
+        "id": "e03",
+        "type": "member_of",
+        "source": "father",
+        "target": "grp_family"
+      },
+      {
+        "id": "e04",
+        "type": "member_of",
+        "source": "brother",
+        "target": "grp_family"
+      },
+      {
+        "id": "e05",
+        "type": "member_of",
+        "source": "marta",
+        "target": "grp_work",
+        "role": "лідерка"
+      },
+      {
+        "id": "e06",
+        "type": "member_of",
+        "source": "boss",
+        "target": "grp_work",
+        "role": "керівниця"
+      },
+      {
+        "id": "e07",
+        "type": "relationship",
+        "source": "mother",
+        "target": "marta",
+        "kind": "parent_of",
+        "quality": "close",
+        "domain": "emotional",
+        "directionality": "source_to_target",
+        "valence": 0.2,
+        "hot_spot": true,
+        "description": "Прив'язана й контролююча: турбота виражається через вимоги.",
+        "history": [
+          {
+            "when": "до 14 років",
+            "state": "помірна близькість",
+            "valence": 0.5
+          },
+          {
+            "when": "після смерті батька",
+            "state": "мати спирається на доньку",
+            "valence": 0.1
+          }
+        ],
+        "extensions": {
+          "systemic": {
+            "triangulated_with": "brother"
+          }
+        }
+      },
+      {
+        "id": "e08",
+        "type": "relationship",
+        "source": "father",
+        "target": "marta",
+        "kind": "parent_of",
+        "quality": "close",
+        "domain": "emotional",
+        "directionality": "source_to_target",
+        "valence": 0.8,
+        "description": "Тепле ставлення в дитинстві; є ідеалізація.",
+        "status": "past"
+      },
+      {
+        "id": "e09",
+        "type": "relationship",
+        "source": "mother",
+        "target": "father",
+        "kind": "spouse",
+        "quality": "conflictual",
+        "status": "past",
+        "valence": -0.3,
+        "description": "Конфлікти через алкоголь.",
+        "temporal": {
+          "end": "2006"
+        }
+      },
+      {
+        "id": "e10",
+        "type": "relationship",
+        "source": "brother",
+        "target": "marta",
+        "kind": "sibling",
+        "quality": "distant",
+        "valence": 0.0,
+        "description": "Рідкі розмови; Марта відчуває образу за його від'їзд."
+      },
+      {
+        "id": "e11",
+        "type": "relationship",
+        "source": "partner",
+        "target": "marta",
+        "kind": "partner",
+        "quality": "close",
+        "valence": 0.6,
+        "domain": "emotional",
+        "description": "Підтримуючі, але зростає напруга через роботу вдома."
+      },
+      {
+        "id": "e12",
+        "type": "relationship",
+        "source": "boss",
+        "target": "marta",
+        "kind": "manager_of",
+        "quality": "unspecified",
+        "domain": "functional",
+        "directionality": "source_to_target",
+        "valence": 0.3,
+        "description": "Поважає, але боїться розчарувати."
+      },
+      {
+        "id": "e13",
+        "type": "relationship",
+        "source": "friend",
+        "target": "marta",
+        "kind": "best_friend",
+        "quality": "close",
+        "valence": 0.8
+      },
+      {
+        "id": "e14",
+        "type": "involved_in",
+        "source": "marta",
+        "target": "ev_father_death",
+        "role": "witness"
+      },
+      {
+        "id": "e15",
+        "type": "involved_in",
+        "source": "father",
+        "target": "ev_father_death",
+        "role": "deceased"
+      },
+      {
+        "id": "e16",
+        "type": "involved_in",
+        "source": "mother",
+        "target": "ev_father_death",
+        "role": "affected"
+      },
+      {
+        "id": "e17",
+        "type": "involved_in",
+        "source": "marta",
+        "target": "ev_promotion",
+        "role": "participant"
+      },
+      {
+        "id": "e18",
+        "type": "involved_in",
+        "source": "boss",
+        "target": "ev_promotion",
+        "role": "participant"
+      },
+      {
+        "id": "e19",
+        "type": "involved_in",
+        "source": "marta",
+        "target": "ev_call",
+        "role": "participant"
+      },
+      {
+        "id": "e20",
+        "type": "involved_in",
+        "source": "mother",
+        "target": "ev_call",
+        "role": "participant"
+      },
+      {
+        "id": "e21",
+        "type": "precedes",
+        "source": "ev_father_death",
+        "target": "ev_call"
+      },
+      {
+        "id": "e22",
+        "type": "has",
+        "source": "marta",
+        "target": "sym_insomnia"
+      },
+      {
+        "id": "e23",
+        "type": "has",
+        "source": "marta",
+        "target": "sym_tension"
+      },
+      {
+        "id": "e24",
+        "type": "has",
+        "source": "marta",
+        "target": "bel_core"
+      },
+      {
+        "id": "e25",
+        "type": "has",
+        "source": "marta",
+        "target": "bel_inter"
+      },
+      {
+        "id": "e26",
+        "type": "has",
+        "source": "marta",
+        "target": "bel_auto"
+      },
+      {
+        "id": "e27",
+        "type": "has",
+        "source": "marta",
+        "target": "emo_anx"
+      },
+      {
+        "id": "e28",
+        "type": "has",
+        "source": "marta",
+        "target": "emo_shame"
+      },
+      {
+        "id": "e29",
+        "type": "has",
+        "source": "marta",
+        "target": "beh_overwork"
+      },
+      {
+        "id": "e30",
+        "type": "has",
+        "source": "marta",
+        "target": "beh_avoid"
+      },
+      {
+        "id": "e31",
+        "type": "has",
+        "source": "marta",
+        "target": "res_friend"
+      },
+      {
+        "id": "e32",
+        "type": "has",
+        "source": "marta",
+        "target": "res_running"
+      },
+      {
+        "id": "e33",
+        "type": "has",
+        "source": "marta",
+        "target": "bar_ambiv"
+      },
+      {
+        "id": "e34",
+        "type": "has",
+        "source": "marta",
+        "target": "risk_ideation"
+      },
+      {
+        "id": "e35",
+        "type": "has",
+        "source": "marta",
+        "target": "diag_gad"
+      },
+      {
+        "id": "e36",
+        "type": "owns",
+        "source": "marta",
+        "target": "req"
+      },
+      {
+        "id": "e37",
+        "type": "owns",
+        "source": "marta",
+        "target": "goal_anx"
+      },
+      {
+        "id": "e38",
+        "type": "owns",
+        "source": "marta",
+        "target": "goal_sleep"
+      },
+      {
+        "id": "e39",
+        "type": "owns",
+        "source": "marta",
+        "target": "hw_record"
+      },
+      {
+        "id": "e40",
+        "type": "addresses",
+        "source": "goal_anx",
+        "target": "req"
+      },
+      {
+        "id": "e41",
+        "type": "addresses",
+        "source": "goal_sleep",
+        "target": "req"
+      },
+      {
+        "id": "e42",
+        "type": "addresses",
+        "source": "int_record",
+        "target": "goal_anx"
+      },
+      {
+        "id": "e43",
+        "type": "addresses",
+        "source": "hw_record",
+        "target": "goal_anx"
+      },
+      {
+        "id": "e44",
+        "type": "targets",
+        "source": "int_record",
+        "target": "bel_auto"
+      },
+      {
+        "id": "e45",
+        "type": "targets",
+        "source": "hw_record",
+        "target": "bel_auto"
+      },
+      {
+        "id": "e46",
+        "type": "targets",
+        "source": "goal_anx",
+        "target": "emo_anx"
+      },
+      {
+        "id": "e47",
+        "type": "targets",
+        "source": "goal_sleep",
+        "target": "sym_insomnia"
+      },
+      {
+        "id": "e48",
+        "type": "influences",
+        "source": "ev_father_death",
+        "target": "bel_core",
+        "mechanism": "causes",
+        "strength": 0.7
+      },
+      {
+        "id": "e49",
+        "type": "influences",
+        "source": "bel_core",
+        "target": "bel_inter",
+        "mechanism": "reinforces"
+      },
+      {
+        "id": "e50",
+        "type": "influences",
+        "source": "ev_promotion",
+        "target": "bel_auto",
+        "mechanism": "triggers",
+        "strength": 0.9
+      },
+      {
+        "id": "e51",
+        "type": "influences",
+        "source": "bel_inter",
+        "target": "bel_auto",
+        "mechanism": "reinforces"
+      },
+      {
+        "id": "e52",
+        "type": "influences",
+        "source": "bel_auto",
+        "target": "emo_anx",
+        "mechanism": "triggers",
+        "strength": 0.8
+      },
+      {
+        "id": "e53",
+        "type": "influences",
+        "source": "emo_anx",
+        "target": "beh_overwork",
+        "mechanism": "triggers"
+      },
+      {
+        "id": "e54",
+        "type": "influences",
+        "source": "beh_overwork",
+        "target": "sym_insomnia",
+        "mechanism": "exacerbates"
+      },
+      {
+        "id": "e55",
+        "type": "influences",
+        "source": "beh_overwork",
+        "target": "bel_core",
+        "mechanism": "maintains",
+        "description": "Робота без пауз не дає перевірити, що «достатньо добра» й без неї."
+      },
+      {
+        "id": "e56",
+        "type": "influences",
+        "source": "emo_anx",
+        "target": "sym_tension",
+        "mechanism": "causes"
+      },
+      {
+        "id": "e57",
+        "type": "influences",
+        "source": "sym_insomnia",
+        "target": "emo_anx",
+        "mechanism": "exacerbates"
+      },
+      {
+        "id": "e58",
+        "type": "influences",
+        "source": "ev_call",
+        "target": "emo_shame",
+        "mechanism": "triggers"
+      },
+      {
+        "id": "e59",
+        "type": "influences",
+        "source": "emo_shame",
+        "target": "beh_avoid",
+        "mechanism": "triggers"
+      },
+      {
+        "id": "e60",
+        "type": "influences",
+        "source": "beh_avoid",
+        "target": "bel_inter",
+        "mechanism": "maintains"
+      },
+      {
+        "id": "e61",
+        "type": "influences",
+        "source": "mother",
+        "target": "bel_inter",
+        "mechanism": "reinforces"
+      },
+      {
+        "id": "e62",
+        "type": "influences",
+        "source": "res_friend",
+        "target": "emo_anx",
+        "mechanism": "alleviates",
+        "strength": 0.4
+      },
+      {
+        "id": "e63",
+        "type": "influences",
+        "source": "res_running",
+        "target": "sym_tension",
+        "mechanism": "alleviates",
+        "strength": 0.5
+      },
+      {
+        "id": "e64",
+        "type": "influences",
+        "source": "res_friend",
+        "target": "risk_ideation",
+        "mechanism": "protects_against",
+        "strength": 0.6
+      },
+      {
+        "id": "e65",
+        "type": "influences",
+        "source": "partner",
+        "target": "risk_ideation",
+        "mechanism": "protects_against",
+        "strength": 0.5
+      },
+      {
+        "id": "e66",
+        "type": "influences",
+        "source": "bar_ambiv",
+        "target": "goal_anx",
+        "mechanism": "obstructs",
+        "strength": 0.6
+      },
+      {
+        "id": "e67",
+        "type": "evidence",
+        "source": "ev_father_death",
+        "target": "bel_core",
+        "stance": "supports",
+        "strength": 0.5
+      },
+      {
+        "id": "e68",
+        "type": "evidence",
+        "source": "sym_insomnia",
+        "target": "diag_gad",
+        "stance": "supports",
+        "strength": 0.4
+      },
+      {
+        "id": "e69",
+        "type": "evidence",
+        "source": "sym_tension",
+        "target": "diag_gad",
+        "stance": "supports",
+        "strength": 0.4
+      },
+      {
+        "id": "e70",
+        "type": "concerns",
+        "source": "form_cycle",
+        "target": "bel_core",
+        "role": "core"
+      },
+      {
+        "id": "e71",
+        "type": "concerns",
+        "source": "form_cycle",
+        "target": "beh_overwork",
+        "role": "compensatory strategy"
+      },
+      {
+        "id": "e72",
+        "type": "concerns",
+        "source": "form_cycle",
+        "target": "emo_anx"
+      },
+      {
+        "id": "e73",
+        "type": "concerns",
+        "source": "form_parent",
+        "target": "marta",
+        "role": "parentified child"
+      },
+      {
+        "id": "e74",
+        "type": "concerns",
+        "source": "form_parent",
+        "target": "mother",
+        "role": "dependent parent"
+      },
+      {
+        "id": "e75",
+        "type": "concerns",
+        "source": "form_parent",
+        "target": "ev_father_death"
+      },
+      {
+        "id": "ev_cycle_overwork",
+        "type": "evidence",
+        "source": "beh_overwork",
+        "target": "form_cycle",
+        "stance": "supports",
+        "strength": 0.7,
+        "description": "Працює вечорами й перевіряє чужу роботу, щоб уникнути помилки — відповідає ланці «правило → надмірна робота».",
+        "epistemic": {
+          "status": "established",
+          "source": "client_report"
+        }
+      },
+      {
+        "id": "ev_parent_death",
+        "type": "evidence",
+        "source": "ev_father_death",
+        "target": "form_parent",
+        "stance": "supports",
+        "strength": 0.6,
+        "description": "Втрата батька в 14 років збігається з початком ролі опори для матері.",
+        "epistemic": {
+          "status": "established",
+          "source": "author"
+        }
+      },
+      {
+        "id": "has_fn_work",
+        "type": "has",
+        "source": "marta",
+        "target": "fn_work"
+      },
+      {
+        "id": "insomnia_fn",
+        "type": "influences",
+        "source": "sym_insomnia",
+        "target": "fn_work",
+        "mechanism": "exacerbates",
+        "strength": 0.6,
+        "epistemic": {
+          "status": "hypothesized",
+          "confidence": 0.7,
+          "source": "inference",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "has_ctx_war",
+        "type": "has",
+        "source": "marta",
+        "target": "ctx_war"
+      },
+      {
+        "id": "war_insomnia",
+        "type": "influences",
+        "source": "ctx_war",
+        "target": "sym_insomnia",
+        "mechanism": "exacerbates",
+        "strength": 0.3,
+        "epistemic": {
+          "status": "hypothesized",
+          "confidence": 0.5,
+          "source": "inference",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "death_core",
+        "type": "influences",
+        "source": "ev_father_death",
+        "target": "bel_core",
+        "mechanism": "predisposes",
+        "formulation_role": "predisposing",
+        "strength": 0.6,
+        "epistemic": {
+          "status": "hypothesized",
+          "confidence": 0.6,
+          "source": "inference",
+          "asserted_by": "author"
+        }
+      }
+    ]
+  },
+  "facts": [
+    {
+      "id": "f_secret",
+      "subject": "ev_father_death",
+      "kind": "secret",
+      "text": "Знайшовши батька, Марта кілька хвилин не викликала швидку, бо була паралізована страхом; відтоді вона звинувачує себе в його смерті.",
+      "veracity": "true",
+      "disclosure": {
+        "client_awareness": "avoided",
+        "status": "withheld"
+      },
+      "epistemic": {
+        "status": "established",
+        "source": "author",
+        "asserted_by": "author"
+      },
+      "security": {
+        "confidentiality": "very_restricted",
+        "categories": [
+          "third_party_information"
+        ],
+        "handling": [
+          "no_redisclosure",
+          "no_ai_processing"
+        ]
+      }
+    },
+    {
+      "id": "f_mother_words",
+      "subject": "ev_call",
+      "kind": "event",
+      "text": "Мати завжди казала «ти в нас сильна» і після похорону просила Марту «не плакати, щоб не засмучувати».",
+      "veracity": "true",
+      "disclosure": {
+        "status": "disclosed",
+        "disclosed_in": "s1"
+      },
+      "epistemic": {
+        "status": "established",
+        "source": "author",
+        "asserted_by": "author"
+      }
+    },
+    {
+      "id": "f_run",
+      "subject": "res_running",
+      "kind": "biographical",
+      "text": "Марта бігала півмарафони до 30 років і кинула, «бо не було часу».",
+      "veracity": "true",
+      "epistemic": {
+        "status": "established",
+        "source": "author",
+        "asserted_by": "author"
+      }
+    },
+    {
+      "id": "f_promo_fear",
+      "subject": "ev_promotion",
+      "kind": "motive",
+      "text": "Марта вже готова відмовитись від посади, але не знає, як сказати про це керівниці, не здавшись «слабкою».",
+      "veracity": "true",
+      "disclosure": {
+        "status": "not_disclosed"
+      },
+      "epistemic": {
+        "status": "established",
+        "source": "author",
+        "asserted_by": "author"
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s1",
+      "number": 1,
+      "date": "2026-10-20",
+      "start": "2026-10-20T10:00:00Z",
+      "duration_min": 50,
+      "kind": "intake",
+      "modality": "in_person",
+      "format": "individual",
+      "participants": [
+        "marta"
+      ],
+      "method": "cbt",
+      "summary": "Тривога навколо підвищення; безсоння. Складено перелік тригерів, пояснено модель думка–емоція–поведінка.",
+      "themes": [
+        "ev_promotion",
+        "emo_anx",
+        "bel_auto"
+      ],
+      "disclosed": [
+        "ev_promotion",
+        "ev_call",
+        "f_mother_words"
+      ],
+      "homework": [
+        "hw_record"
+      ],
+      "assessments": [
+        "a_gad7_1",
+        "a_phq9_1"
+      ],
+      "notes": [
+        {
+          "author_role": "clinician",
+          "kind": "observation",
+          "text": "Швидка мова при тривозі; Жартує, коли тема стає особистою"
+        },
+        {
+          "author_role": "clinician",
+          "kind": "plan",
+          "text": "Перевірити домашнє завдання; Дослідити правило «помилка = відкидання»"
+        }
+      ],
+      "graph_revision": 3
+    }
+  ],
+  "assessments": [
+    {
+      "id": "a_gad7_1",
+      "instrument": {
+        "name": "GAD-7",
+        "code": {
+          "system": "loinc",
+          "code": "70274-6",
+          "display": "GAD-7 total score"
+        },
+        "registry_id": "gad-7"
+      },
+      "subject": "marta",
+      "date": "2026-10-20",
+      "session": "s1",
+      "mode": "self_report",
+      "score": {
+        "value": 14,
+        "min": 0,
+        "max": 21,
+        "direction": "higher_is_worse"
+      },
+      "band": "moderate",
+      "targets": [
+        "emo_anx"
+      ],
+      "epistemic": {
+        "status": "established",
+        "source": "assessment"
+      }
+    },
+    {
+      "id": "a_phq9_1",
+      "instrument": {
+        "name": "PHQ-9",
+        "code": {
+          "system": "loinc",
+          "code": "44261-6",
+          "display": "PHQ-9 total score"
+        },
+        "registry_id": "phq-9"
+      },
+      "subject": "marta",
+      "date": "2026-10-20",
+      "session": "s1",
+      "mode": "self_report",
+      "score": {
+        "value": 8,
+        "min": 0,
+        "max": 27,
+        "direction": "higher_is_worse"
+      },
+      "band": "mild",
+      "interpretation": "Item 9 (thoughts of being better off dead) scored 0.",
+      "targets": [
+        "risk_ideation"
+      ],
+      "epistemic": {
+        "status": "established",
+        "source": "assessment"
+      }
+    }
+  ]
+}

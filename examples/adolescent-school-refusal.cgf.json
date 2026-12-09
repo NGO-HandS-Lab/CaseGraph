@@ -1,0 +1,661 @@
+{
+  "$schema": "https://handslab.org/casegraph/1.0-draft.7/casegraph.schema.json",
+  "cgf_version": "1.0",
+  "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0101",
+  "revision": 1,
+  "meta": {
+    "title": "Adolescent school refusal: Ilia, 14",
+    "language": "en",
+    "role": "case",
+    "data_origin": "fictional",
+    "status": "draft",
+    "purpose": [
+      "teaching"
+    ],
+    "summary": "Fictional teaching case showing the child and pbt profiles and process (alliance) nodes.",
+    "authors": [
+      {
+        "name": "HandS Lab editors",
+        "role": "author",
+        "identifier": "https://handslab.org/editors"
+      }
+    ],
+    "tags": [
+      "cgf-level:standard"
+    ],
+    "security": {
+      "confidentiality": "normal"
+    }
+  },
+  "profiles": [
+    {
+      "id": "child",
+      "version": "1.0"
+    },
+    {
+      "id": "pbt",
+      "version": "1.0"
+    }
+  ],
+  "case": {
+    "clients": [
+      "ilia"
+    ],
+    "setting": "family",
+    "presenting_summary": "Ilia, 14, has not attended school for six weeks after a panic episode in class; his mother asks for help returning him to school.",
+    "treatment_context": {
+      "methods": [
+        "cbt",
+        "pbt"
+      ],
+      "provider": "outpatient_clinic",
+      "status": "ongoing",
+      "start": "2026-09"
+    },
+    "referral": {
+      "source": "school",
+      "reason": "Prolonged absence",
+      "mandated": false
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "ilia",
+        "type": "person",
+        "label": "Ilia",
+        "is_client": true,
+        "identity": {
+          "name": "Ilia"
+        },
+        "demographics": {
+          "age": 14,
+          "gender": "male"
+        },
+        "extensions": {
+          "child": {
+            "developmental_stage": "early_adolescence",
+            "school": {
+              "setting": "secondary",
+              "grade": "8",
+              "special_educational_needs": false,
+              "attendance": "school_refusal"
+            },
+            "developmental_history": {
+              "milestones": "typical",
+              "early_temperament": "Described by his mother as shy and slow to warm up."
+            },
+            "custody": {
+              "arrangement": "single_parent"
+            }
+          }
+        }
+      },
+      {
+        "id": "mother",
+        "type": "person",
+        "label": "Mother",
+        "identity": {
+          "name": "Olena"
+        },
+        "relation_to_client": "mother"
+      },
+      {
+        "id": "teacher",
+        "type": "person",
+        "label": "Class teacher",
+        "identity": {
+          "name": "Class teacher"
+        },
+        "relation_to_client": "teacher"
+      },
+      {
+        "id": "req",
+        "type": "request",
+        "label": "Go back to school",
+        "verbatim": "I want to go back but my body won't let me.",
+        "urgency": "critical",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "client"
+        }
+      },
+      {
+        "id": "goal",
+        "type": "goal",
+        "label": "Graded return to school",
+        "definition": "Attend full school days four days a week by the end of term.",
+        "status": "agreed",
+        "measures": [
+          {
+            "name": "Days attended per week",
+            "unit": "days",
+            "baseline": 0,
+            "target": 4,
+            "current": 1
+          }
+        ]
+      },
+      {
+        "id": "ev_panic",
+        "type": "event",
+        "label": "Panic episode in maths class",
+        "kind": "trigger",
+        "temporal": {
+          "when": "2026-09-08"
+        },
+        "description": "Felt he could not breathe and left the classroom.",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "client"
+        }
+      },
+      {
+        "id": "sym_panic",
+        "type": "symptom",
+        "label": "Panic attacks",
+        "domain": "somatic",
+        "severity": "moderate",
+        "frequency": "frequent",
+        "course": "stable",
+        "extensions": {
+          "pbt": {
+            "eemm": {
+              "dimension": "affect",
+              "level": "psychological",
+              "function": "retention",
+              "adaptive": "maladaptive"
+            },
+            "process_name": "Fear of bodily arousal"
+          }
+        }
+      },
+      {
+        "id": "beh_avoid",
+        "type": "behavior",
+        "label": "Avoids school",
+        "kind": "avoidance",
+        "function": "escape",
+        "description": "Stays at home on school days; mother allows it after morning arguments.",
+        "extensions": {
+          "pbt": {
+            "eemm": {
+              "dimension": "overt_behavior",
+              "level": "psychological",
+              "function": "selection",
+              "adaptive": "maladaptive"
+            },
+            "process_name": "Experiential avoidance"
+          }
+        },
+        "epistemic": {
+          "status": "reported",
+          "source": "third_party_report",
+          "asserted_by": "third_party"
+        }
+      },
+      {
+        "id": "bel_catastrophe",
+        "type": "belief",
+        "label": "I will faint in front of everyone",
+        "kind": "automatic_thought",
+        "statement": "If I go in, I will faint and everyone will laugh.",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "client"
+        },
+        "extensions": {
+          "pbt": {
+            "eemm": {
+              "dimension": "cognition",
+              "level": "psychological",
+              "function": "retention",
+              "adaptive": "maladaptive"
+            }
+          }
+        }
+      },
+      {
+        "id": "res_gaming",
+        "type": "resource",
+        "label": "Online friends",
+        "kind": "social_support",
+        "description": "Keeps in touch with two classmates through online games.",
+        "extensions": {
+          "pbt": {
+            "eemm": {
+              "dimension": "self",
+              "level": "sociocultural",
+              "function": "context",
+              "adaptive": "adaptive"
+            }
+          }
+        }
+      },
+      {
+        "id": "func_school",
+        "type": "functioning",
+        "label": "School functioning",
+        "domain": "study",
+        "impairment": "severe"
+      },
+      {
+        "id": "risk",
+        "type": "risk",
+        "label": "Risk considered",
+        "kind": "suicide",
+        "level": "none",
+        "status": "denied",
+        "risk_formulation": "No ideation reported by Ilia or his mother; screened at intake.",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "pr_alliance",
+        "type": "process",
+        "label": "Alliance with Ilia",
+        "kind": "alliance",
+        "components": [
+          "goal",
+          "bond"
+        ],
+        "level": "adequate",
+        "observed_in": [
+          "s1",
+          "s2"
+        ],
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "observation",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "pr_rupture",
+        "type": "process",
+        "label": "Withdrawal rupture after exposure plan",
+        "kind": "rupture",
+        "rupture_type": "withdrawal",
+        "resolution": "resolved",
+        "observed_in": [
+          "s2"
+        ],
+        "description": "Ilia fell silent and answered in single words after the exposure hierarchy was proposed.",
+        "epistemic": {
+          "status": "reported",
+          "source": "observation",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "pr_repair",
+        "type": "process",
+        "label": "Repair: plan renegotiated",
+        "kind": "repair",
+        "observed_in": [
+          "s2"
+        ],
+        "description": "The clinician named the silence; the first step was made smaller and chosen by Ilia.",
+        "epistemic": {
+          "status": "reported",
+          "source": "observation",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "iv_exposure",
+        "type": "intervention",
+        "label": "Graded exposure to school",
+        "technique": "Graded in-vivo exposure",
+        "method": "cbt",
+        "status": "performed",
+        "performed_in": "s2"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "owns",
+        "source": "ilia",
+        "target": "req"
+      },
+      {
+        "id": "e2",
+        "type": "owns",
+        "source": "ilia",
+        "target": "goal"
+      },
+      {
+        "id": "e3",
+        "type": "addresses",
+        "source": "goal",
+        "target": "req"
+      },
+      {
+        "id": "e4",
+        "type": "relationship",
+        "source": "mother",
+        "target": "ilia",
+        "kind": "parent_of",
+        "quality": "close",
+        "extensions": {
+          "child": {
+            "legal_responsibility": true
+          }
+        }
+      },
+      {
+        "id": "e5",
+        "type": "relationship",
+        "source": "teacher",
+        "target": "ilia",
+        "kind": "teacher_of"
+      },
+      {
+        "id": "e6",
+        "type": "involved_in",
+        "source": "ilia",
+        "target": "ev_panic",
+        "role": "affected"
+      },
+      {
+        "id": "e7",
+        "type": "has",
+        "source": "ilia",
+        "target": "sym_panic"
+      },
+      {
+        "id": "e8",
+        "type": "has",
+        "source": "ilia",
+        "target": "beh_avoid"
+      },
+      {
+        "id": "e9",
+        "type": "has",
+        "source": "ilia",
+        "target": "bel_catastrophe"
+      },
+      {
+        "id": "e10",
+        "type": "has",
+        "source": "ilia",
+        "target": "res_gaming"
+      },
+      {
+        "id": "e11",
+        "type": "has",
+        "source": "ilia",
+        "target": "func_school"
+      },
+      {
+        "id": "e12",
+        "type": "has",
+        "source": "ilia",
+        "target": "risk"
+      },
+      {
+        "id": "e13",
+        "type": "has",
+        "source": "ilia",
+        "target": "pr_alliance"
+      },
+      {
+        "id": "e14",
+        "type": "influences",
+        "source": "ev_panic",
+        "target": "sym_panic",
+        "mechanism": "triggers",
+        "formulation_role": "precipitating",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "e15",
+        "type": "influences",
+        "source": "bel_catastrophe",
+        "target": "sym_panic",
+        "mechanism": "maintains",
+        "formulation_role": "perpetuating",
+        "strength": 0.75,
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        },
+        "extensions": {
+          "pbt": {
+            "weight": 0.6,
+            "lag": "P0D",
+            "estimation": "clinician_judgement"
+          }
+        }
+      },
+      {
+        "id": "e16",
+        "type": "influences",
+        "source": "beh_avoid",
+        "target": "sym_panic",
+        "mechanism": "maintains",
+        "formulation_role": "perpetuating",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        },
+        "extensions": {
+          "pbt": {
+            "weight": 0.5,
+            "lag": "P1D",
+            "estimation": "clinician_judgement",
+            "method_note": "Avoidance today predicts more anticipatory panic the next morning (client's own account)."
+          }
+        }
+      },
+      {
+        "id": "e17",
+        "type": "influences",
+        "source": "sym_panic",
+        "target": "func_school",
+        "mechanism": "exacerbates",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "e18",
+        "type": "influences",
+        "source": "res_gaming",
+        "target": "func_school",
+        "mechanism": "protects_against",
+        "formulation_role": "protective",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference",
+          "asserted_by": "clinician"
+        },
+        "extensions": {
+          "pbt": {
+            "weight": -0.2,
+            "lag": "P7D",
+            "estimation": "clinician_judgement"
+          }
+        }
+      },
+      {
+        "id": "e19",
+        "type": "precedes",
+        "source": "pr_rupture",
+        "target": "pr_repair"
+      },
+      {
+        "id": "e20",
+        "type": "influences",
+        "source": "pr_repair",
+        "target": "pr_alliance",
+        "mechanism": "facilitates",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "observation",
+          "asserted_by": "clinician"
+        }
+      },
+      {
+        "id": "e21",
+        "type": "targets",
+        "source": "iv_exposure",
+        "target": "beh_avoid"
+      },
+      {
+        "id": "e22",
+        "type": "addresses",
+        "source": "iv_exposure",
+        "target": "goal"
+      },
+      {
+        "id": "e23",
+        "type": "evidence",
+        "source": "ev_panic",
+        "target": "sym_panic",
+        "stance": "supports"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "s1",
+      "number": 1,
+      "date": "2026-09-22",
+      "kind": "intake",
+      "format": "family",
+      "participants": [
+        "ilia",
+        "mother"
+      ],
+      "summary": "Assessment with Ilia and his mother; graded return agreed as the goal.",
+      "assessments": [
+        "a_phqa",
+        "a_gad"
+      ],
+      "extensions": {
+        "child": {
+          "present_guardians": [
+            "mother"
+          ],
+          "setting": "joint"
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "number": 2,
+      "date": "2026-09-29",
+      "kind": "therapy",
+      "format": "individual",
+      "participants": [
+        "ilia"
+      ],
+      "summary": "Exposure hierarchy; brief withdrawal and repair; first step chosen by Ilia.",
+      "assessments": [
+        "a_srs"
+      ],
+      "extensions": {
+        "child": {
+          "setting": "with_child_alone"
+        }
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "id": "a_phqa",
+      "instrument": {
+        "name": "PHQ-A",
+        "registry_id": "phq-a"
+      },
+      "subject": "ilia",
+      "date": "2026-09-22",
+      "session": "s1",
+      "mode": "self_report",
+      "score": {
+        "value": 8,
+        "min": 0,
+        "max": 27,
+        "direction": "higher_is_worse"
+      },
+      "band": "mild"
+    },
+    {
+      "id": "a_gad",
+      "instrument": {
+        "name": "GAD-7",
+        "registry_id": "gad-7",
+        "code": {
+          "system": "loinc",
+          "code": "70274-6"
+        }
+      },
+      "subject": "ilia",
+      "date": "2026-09-22",
+      "session": "s1",
+      "mode": "self_report",
+      "score": {
+        "value": 13,
+        "min": 0,
+        "max": 21,
+        "direction": "higher_is_worse"
+      },
+      "targets": [
+        "sym_panic"
+      ],
+      "interpretation": "Above the adolescent threshold of 11 for moderate anxiety reported by Mossman et al. (2017)."
+    },
+    {
+      "id": "a_srs",
+      "instrument": {
+        "name": "SRS",
+        "registry_id": "srs"
+      },
+      "subject": "ilia",
+      "date": "2026-09-29",
+      "session": "s2",
+      "mode": "self_report",
+      "score": {
+        "value": 33,
+        "min": 0,
+        "max": 40,
+        "direction": "higher_is_better"
+      },
+      "targets": [
+        "pr_alliance"
+      ],
+      "interpretation": "Below 36: discussed with Ilia at the end of the session."
+    }
+  ],
+  "extensions": {
+    "child": {
+      "consent": {
+        "guardian_consent": "obtained",
+        "child_assent": "given"
+      },
+      "informants": [
+        "mother",
+        "teacher"
+      ]
+    },
+    "pbt": {
+      "network_basis": "collaborative"
+    }
+  }
+}

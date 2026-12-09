@@ -1,0 +1,44 @@
+{
+  "cgf_alignment": "1.0",
+  "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0a11",
+  "base": {
+    "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0002",
+    "revision": 3
+  },
+  "adjudicator": {
+    "name": "Fictional independent rater",
+    "role": "researcher",
+    "blind_to": [
+      "author identity"
+    ]
+  },
+  "method": "Example only. One adjudicator, not an author of the formulations, matched each element to the base element describing the same construct; null = no counterpart. Candidates default to all comparable base nodes.",
+  "documents": [
+    {
+      "id": "urn:uuid:7c1d0000-0000-4000-8000-0000000000a1",
+      "revision": 1,
+      "map": {
+        "marta": "marta",
+        "s_req": "req",
+        "s_prom": "ev_promotion",
+        "s_auto": "bel_auto",
+        "s_core": "bel_core",
+        "s_mother": "mother",
+        "s_extra": null
+      }
+    },
+    {
+      "id": "urn:uuid:7c1d0000-0000-4000-8000-0000000000a2",
+      "revision": 1,
+      "map": {
+        "marta": "marta",
+        "s_req": "req",
+        "s_prom": "ev_promotion",
+        "s_auto": "bel_auto",
+        "s_core": "bel_core",
+        "s_mother": "mother",
+        "s_extra": null
+      }
+    }
+  ]
+}

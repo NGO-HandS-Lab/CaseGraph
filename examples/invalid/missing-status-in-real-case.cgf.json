@@ -1,0 +1,104 @@
+{
+  "$schema": "https://handslab.org/casegraph/1.0-draft.7/casegraph.schema.json",
+  "cgf_version": "1.0",
+  "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c00e6",
+  "revision": 1,
+  "meta": {
+    "title": "Deidentified case without epistemic status",
+    "language": "en",
+    "role": "case",
+    "data_origin": "deidentified",
+    "status": "draft"
+  },
+  "case": {
+    "clients": [
+      "sam"
+    ],
+    "setting": "individual",
+    "presenting_summary": "Sam, 30, reports difficulty falling asleep because of persistent worry."
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "sam",
+        "type": "person",
+        "label": "Sam",
+        "is_client": true,
+        "identity": {
+          "name": "Sam"
+        },
+        "demographics": {
+          "age": 30,
+          "gender": "unspecified"
+        },
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report"
+        }
+      },
+      {
+        "id": "req1",
+        "type": "request",
+        "label": "Sleep and worry",
+        "verbatim": "I can't switch my head off at night.",
+        "urgency": "normal",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report"
+        }
+      },
+      {
+        "id": "sym_sleep",
+        "type": "symptom",
+        "label": "Difficulty falling asleep",
+        "domain": "sleep",
+        "severity": "moderate",
+        "frequency": "frequent",
+        "formulation_role": "presenting",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report"
+        }
+      },
+      {
+        "id": "ev1",
+        "type": "event",
+        "label": "Childhood event reported by a relative",
+        "kind": "trauma"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "owns",
+        "source": "sam",
+        "target": "req1",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report"
+        }
+      },
+      {
+        "id": "e2",
+        "type": "has",
+        "source": "sam",
+        "target": "sym_sleep",
+        "epistemic": {
+          "status": "reported",
+          "source": "client_report"
+        }
+      },
+      {
+        "id": "e9",
+        "type": "involved_in",
+        "source": "sam",
+        "target": "ev1",
+        "role": "affected",
+        "epistemic": {
+          "status": "reported",
+          "source": "third_party_report"
+        }
+      }
+    ]
+  }
+}

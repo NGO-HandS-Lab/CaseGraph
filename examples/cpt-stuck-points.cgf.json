@@ -1,0 +1,333 @@
+{
+  "cgf_version": "1.0",
+  "id": "urn:uuid:7c1d0000-0000-4000-8000-0000000000c1",
+  "revision": 1,
+  "meta": {
+    "title": "CPT example: index event and stuck points",
+    "language": "en",
+    "role": "case",
+    "data_origin": "fictional"
+  },
+  "profiles": [
+    {
+      "id": "cpt",
+      "version": "1.0"
+    }
+  ],
+  "case": {
+    "clients": [
+      "jo"
+    ],
+    "setting": "individual",
+    "presenting_summary": "Jo, 41, seeks help two years after a serious road accident: guilt, hypervigilance and avoidance."
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "jo",
+        "type": "person",
+        "label": "Jo",
+        "is_client": true,
+        "identity": {
+          "name": "Jo"
+        },
+        "demographics": {
+          "age": 41,
+          "gender": "nonbinary"
+        },
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "idx",
+        "type": "event",
+        "label": "Vehicle collision",
+        "kind": "trauma",
+        "trauma_type": "accident",
+        "impact": "high",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cpt": {
+            "index_event": true
+          }
+        },
+        "security": {
+          "confidentiality": "normal"
+        }
+      },
+      {
+        "id": "sp1",
+        "type": "belief",
+        "label": "It was my fault",
+        "kind": "intermediate_belief",
+        "statement": "I should have seen the other car; it was my fault.",
+        "conviction": 85,
+        "domain": "self",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cpt": {
+            "stuck_point": true,
+            "stuck_point_type": "assimilation",
+            "theme": "esteem",
+            "self_or_other": "self"
+          }
+        }
+      },
+      {
+        "id": "sp2",
+        "type": "belief",
+        "label": "I can't trust my judgement",
+        "kind": "intermediate_belief",
+        "statement": "If I can't trust my judgement, I can't keep anyone safe.",
+        "conviction": 70,
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cpt": {
+            "stuck_point": true,
+            "stuck_point_type": "overaccommodation",
+            "theme": "safety",
+            "self_or_other": "self"
+          }
+        }
+      },
+      {
+        "id": "guilt",
+        "type": "emotion",
+        "label": "Guilt",
+        "emotion": "guilt",
+        "intensity": 75,
+        "valence": "negative",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cpt": {
+            "nature": "manufactured"
+          }
+        }
+      },
+      {
+        "id": "fear",
+        "type": "emotion",
+        "label": "Fear",
+        "emotion": "fear",
+        "intensity": 60,
+        "valence": "negative",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cpt": {
+            "nature": "natural"
+          }
+        }
+      },
+      {
+        "id": "imp",
+        "type": "homework",
+        "label": "Impact statement",
+        "task": "Write what the collision means for beliefs about safety, trust, power, esteem and intimacy.",
+        "status": "assigned",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        },
+        "extensions": {
+          "cpt": {
+            "worksheet": "impact_statement"
+          }
+        }
+      },
+      {
+        "id": "goal",
+        "type": "goal",
+        "label": "Drive without panic",
+        "definition": "Drive to work three days a week without panic attacks within 12 weeks.",
+        "status": "agreed",
+        "progress": 10,
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "req",
+        "type": "request",
+        "label": "Driving",
+        "verbatim": "I can't get behind the wheel.",
+        "urgency": "chronic",
+        "epistemic": {
+          "status": "established",
+          "source": "author",
+          "asserted_by": "author"
+        }
+      },
+      {
+        "id": "risk_screen",
+        "type": "risk",
+        "label": "Risk screened",
+        "kind": "suicide",
+        "level": "none",
+        "status": "denied",
+        "risk_formulation": "Denies suicidal thoughts and intent; screened at the first meeting."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "has",
+        "source": "jo",
+        "target": "sp1"
+      },
+      {
+        "id": "e2",
+        "type": "has",
+        "source": "jo",
+        "target": "sp2"
+      },
+      {
+        "id": "e3",
+        "type": "has",
+        "source": "jo",
+        "target": "guilt"
+      },
+      {
+        "id": "e4",
+        "type": "has",
+        "source": "jo",
+        "target": "fear"
+      },
+      {
+        "id": "e5",
+        "type": "involved_in",
+        "source": "jo",
+        "target": "idx",
+        "role": "affected"
+      },
+      {
+        "id": "e6",
+        "type": "influences",
+        "source": "idx",
+        "target": "sp1",
+        "mechanism": "causes"
+      },
+      {
+        "id": "e7",
+        "type": "influences",
+        "source": "sp1",
+        "target": "guilt",
+        "mechanism": "triggers"
+      },
+      {
+        "id": "e8",
+        "type": "influences",
+        "source": "idx",
+        "target": "fear",
+        "mechanism": "causes"
+      },
+      {
+        "id": "e9",
+        "type": "owns",
+        "source": "jo",
+        "target": "req"
+      },
+      {
+        "id": "e10",
+        "type": "owns",
+        "source": "jo",
+        "target": "goal"
+      },
+      {
+        "id": "e11",
+        "type": "addresses",
+        "source": "goal",
+        "target": "req"
+      },
+      {
+        "id": "e12",
+        "type": "owns",
+        "source": "jo",
+        "target": "imp"
+      },
+      {
+        "id": "e13",
+        "type": "addresses",
+        "source": "imp",
+        "target": "goal"
+      },
+      {
+        "id": "e14",
+        "type": "targets",
+        "source": "imp",
+        "target": "sp1"
+      },
+      {
+        "id": "e_risk_screen",
+        "type": "has",
+        "source": "jo",
+        "target": "risk_screen"
+      }
+    ]
+  },
+  "extensions": {
+    "cpt": {
+      "protocol_version": "cpt",
+      "current_module": 3
+    }
+  },
+  "sessions": [
+    {
+      "id": "s3",
+      "number": 3,
+      "method": "cpt",
+      "extensions": {
+        "cpt": {
+          "module": 3
+        }
+      },
+      "assessments": [
+        "a_pcl5_s3"
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "a_pcl5_s3",
+      "instrument": {
+        "name": "PCL-5",
+        "registry_id": "pcl-5"
+      },
+      "subject": "jo",
+      "date": "2026-10-01",
+      "session": "s3",
+      "mode": "self_report",
+      "score": {
+        "value": 47,
+        "min": 0,
+        "max": 80,
+        "direction": "higher_is_worse"
+      }
+    }
+  ]
+}

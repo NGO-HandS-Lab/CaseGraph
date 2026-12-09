@@ -1,0 +1,57 @@
+{
+  "$comment": "CGF-Text 1.1 renderings of the reference renderer (spec/09 §2). \"options\" are the renderer inputs (nonce fixed for reproducibility; in use it MUST be random). The delimiters, section order, tags, escaping and size rules are normative; the wording of individual lines is only RECOMMENDED, so another renderer need not match byte for byte, but its output for \"hostile-text\" MUST NOT contain a forged element line, tag or marker. Each expected file ends with one newline that is not part of the rendering.",
+  "cases": [
+    {
+      "id": "minimal-full",
+      "document": "../examples/minimal.cgf.json",
+      "options": {
+        "nonce": "c0nf0rmance000001"
+      },
+      "expected": "cgf-text/minimal-full.txt"
+    },
+    {
+      "id": "minimal-normal-only",
+      "document": "../examples/minimal.cgf.json",
+      "options": {
+        "nonce": "c0nf0rmance000002",
+        "maxConfidentiality": "normal"
+      },
+      "expected": "cgf-text/minimal-normal-only.txt"
+    },
+    {
+      "id": "marta-for-ai",
+      "document": "../examples/marta-cbt-full.cgf.json",
+      "options": {
+        "nonce": "c0nf0rmance000003",
+        "maxConfidentiality": "normal",
+        "forAI": true
+      },
+      "expected": "cgf-text/marta-for-ai.txt"
+    },
+    {
+      "id": "real-full",
+      "document": "documents/real.cgf.json",
+      "options": {
+        "nonce": "c0nf0rmance000004"
+      },
+      "expected": "cgf-text/real-full.txt"
+    },
+    {
+      "id": "hostile-text",
+      "document": "documents/hostile-text.cgf.json",
+      "options": {
+        "nonce": "c0nf0rmance000005"
+      },
+      "expected": "cgf-text/hostile-text.txt"
+    },
+    {
+      "id": "marta-truncated",
+      "document": "../examples/marta-cbt-full.cgf.json",
+      "options": {
+        "nonce": "c0nf0rmance000006",
+        "maxChars": 3000
+      },
+      "expected": "cgf-text/marta-truncated.txt"
+    }
+  ]
+}

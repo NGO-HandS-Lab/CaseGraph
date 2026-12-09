@@ -1,0 +1,30 @@
+{
+  "$comment": "TEST KEYS for the conformance suite. Each entry names its owner in \"signer\" (08 §7a rule 4).",
+  "keys": [
+    {
+      "crv": "Ed25519",
+      "x": "SNZv9MVH58Xj_cC5Rm57tfYz8skq1YIsC2jBLSyfU0Y",
+      "kty": "OKP",
+      "kid": "test-author-a",
+      "alg": "EdDSA",
+      "signer": "author-a"
+    },
+    {
+      "crv": "Ed25519",
+      "x": "SApnxBWJEWXoKDZAe5XjaizKVwWQXNaHLYrI_Vu9TAU",
+      "kty": "OKP",
+      "kid": "test-other",
+      "alg": "EdDSA",
+      "signer": "someone-else"
+    },
+    {
+      "kty": "EC",
+      "x": "aZCcxD6WgJ3eFmqdoowJGZTnbnBBNOzQOD2zo8EakJ0",
+      "y": "cEfumc_jB2aWWNSSy9IiYb8UCcv4QkH9oB1_ONOOdSY",
+      "crv": "P-256",
+      "kid": "test-author-a-p256",
+      "alg": "ES256",
+      "signer": "author-a"
+    }
+  ]
+}

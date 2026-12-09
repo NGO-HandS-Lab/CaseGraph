@@ -1,0 +1,207 @@
+{
+  "$schema": "https://handslab.org/casegraph/1.0-draft.7/casegraph.schema.json",
+  "cgf_version": "1.0",
+  "id": "urn:uuid:5b0c6a52-8a53-4a53-9d0e-0b7b6a1c0001",
+  "revision": 1,
+  "meta": {
+    "title": "Placeholder skeleton (regression for review probe E2)",
+    "language": "en",
+    "role": "case",
+    "data_origin": "fictional",
+    "status": "draft"
+  },
+  "case": {
+    "clients": [
+      "sam"
+    ],
+    "setting": "individual",
+    "presenting_summary": "x",
+    "treatment_context": {
+      "methods": [
+        "cbt"
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "sam",
+        "type": "person",
+        "label": "Sam",
+        "is_client": true,
+        "identity": {
+          "name": "Sam"
+        },
+        "demographics": {
+          "age": 30,
+          "gender": "unspecified"
+        }
+      },
+      {
+        "id": "req1",
+        "type": "request",
+        "label": "Sleep and worry",
+        "verbatim": "I can't switch my head off at night.",
+        "urgency": "normal"
+      },
+      {
+        "id": "sym_sleep",
+        "type": "symptom",
+        "label": "Difficulty falling asleep",
+        "domain": "sleep",
+        "severity": "moderate",
+        "frequency": "frequent",
+        "formulation_role": "presenting"
+      },
+      {
+        "id": "p2",
+        "type": "person",
+        "label": "x",
+        "identity": {
+          "name": "x"
+        }
+      },
+      {
+        "id": "g",
+        "type": "goal",
+        "label": "x",
+        "definition": "x",
+        "status": "proposed",
+        "measures": [
+          {
+            "name": "x"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "type": "risk",
+        "label": "x",
+        "kind": "suicide",
+        "status": "denied",
+        "level": "none"
+      },
+      {
+        "id": "res",
+        "type": "resource",
+        "label": "x",
+        "kind": "other"
+      },
+      {
+        "id": "ev",
+        "type": "event",
+        "label": "x",
+        "kind": "other",
+        "temporal": {
+          "when": "2020"
+        }
+      },
+      {
+        "id": "f",
+        "type": "functioning",
+        "label": "x",
+        "domain": "other"
+      },
+      {
+        "id": "dx",
+        "type": "diagnosis",
+        "label": "x",
+        "status": "working",
+        "epistemic": {
+          "status": "hypothesized",
+          "source": "inference"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "owns",
+        "source": "sam",
+        "target": "req1"
+      },
+      {
+        "id": "e2",
+        "type": "has",
+        "source": "sam",
+        "target": "sym_sleep"
+      },
+      {
+        "id": "x1",
+        "type": "addresses",
+        "source": "g",
+        "target": "req1"
+      },
+      {
+        "id": "x2",
+        "type": "relationship",
+        "source": "sam",
+        "target": "p2",
+        "kind": "friend"
+      },
+      {
+        "id": "x3",
+        "type": "influences",
+        "source": "ev",
+        "target": "sym_sleep",
+        "mechanism": "triggers"
+      },
+      {
+        "id": "x4",
+        "type": "influences",
+        "source": "res",
+        "target": "sym_sleep",
+        "mechanism": "maintains"
+      },
+      {
+        "id": "x5",
+        "type": "influences",
+        "source": "ev",
+        "target": "res",
+        "mechanism": "predisposes"
+      },
+      {
+        "id": "x6",
+        "type": "evidence",
+        "source": "ev",
+        "target": "dx",
+        "stance": "supports"
+      },
+      {
+        "id": "x7",
+        "type": "has",
+        "source": "sam",
+        "target": "f"
+      },
+      {
+        "id": "x8",
+        "type": "has",
+        "source": "sam",
+        "target": "r"
+      },
+      {
+        "id": "x9",
+        "type": "owns",
+        "source": "sam",
+        "target": "g"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "s1",
+      "number": 1
+    }
+  ],
+  "assessments": [
+    {
+      "id": "a1",
+      "instrument": {
+        "name": "x",
+        "registry_id": "phq-9"
+      },
+      "subject": "sam",
+      "date": "2026"
+    }
+  ]
+}

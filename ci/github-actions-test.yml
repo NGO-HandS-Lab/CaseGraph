@@ -1,0 +1,26 @@
+# Copy this file to .github/workflows/test.yml in the GitHub repository (it could not be written there by the editing tool).
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    defaults:
+      run:
+        working-directory: tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+      - run: npm ci
+      # schemas, valid and invalid examples, patches, labels, CGF-Text, integrity, signatures, registry, comparison
+      - run: npm test
+      - name: Examples validate in strict mode
+        run: for f in ../examples/*.cgf.json; do node validate.mjs --strict "$f" || exit 1; done

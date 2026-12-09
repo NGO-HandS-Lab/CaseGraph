@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handslab.org/casegraph/1.0-draft.7/profiles/systemic.schema.json",
+  "title": "CGF profile: systemic",
+  "description": "Family-systems / genogram semantics: generations, identified patient, structural patterns.",
+  "$comment": "Each $defs key addresses one place where extensions.systemic may appear: document, session, node_<type>, edge_<type>. Absent keys mean the profile defines nothing for that place (members are then rejected).",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generations_covered": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        }
+      }
+    },
+    "node_person": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "minimum": -4,
+          "maximum": 4,
+          "description": "0 = client generation; negative = ancestors, positive = descendants."
+        },
+        "birth_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "household_member": {
+          "type": "boolean"
+        },
+        "identified_patient": {
+          "type": "boolean"
+        }
+      }
+    },
+    "node_group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "household_size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "edge_relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "triangulated_with": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,63}$"
+        }
+      }
+    },
+    "node_formulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "enum": [
+            "triangulation",
+            "coalition",
+            "enmeshment",
+            "disengagement",
+            "emotional_cutoff",
+            "parentification",
+            "scapegoating",
+            "family_secret",
+            "multigenerational_transmission",
+            "other"
+          ]
+        }
+      }
+    }
+  }
+}
